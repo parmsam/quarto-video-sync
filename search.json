@@ -1,5 +1,33 @@
 [
   {
+    "objectID": "multi.html",
+    "href": "multi.html",
+    "title": "Several videos on one page",
+    "section": "",
+    "text": "Each ## section below has its own {{&lt; video-sync &gt;}} embed. The sidebar player shows the talk you’re reading. If you start one talk and then scroll to another, the player keeps playing and offers a ▶ Switch to: button for the talk in view. The ### heading you’re reading shows under the talk title. Each {{&lt; timestamp &gt;}} uses the embed above it, so every badge plays its own talk.\nHeadings written as Title - Speaker show the speaker on a second line in the player.\nThe talks are from R/Pharma 2026."
+  },
+  {
+    "objectID": "multi.html#genai",
+    "href": "multi.html#genai",
+    "title": "Several videos on one page",
+    "section": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher",
+    "text": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about using generative AI in clinical data workflows.\n\n\nBuild a structured system, not a prompt ▶ 4:15\nThe study agent sits at the centre of five components."
+  },
+  {
+    "objectID": "multi.html#cards",
+    "href": "multi.html#cards",
+    "title": "Several videos on one page",
+    "section": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll",
+    "text": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk goes from {cards} analysis results data to a hierarchical results object.\n\n\nDecoupling results from layouts ▶ 16:35\nThe benefits and trade-offs found in the proof of concept."
+  },
+  {
+    "objectID": "multi.html#sdtm",
+    "href": "multi.html#sdtm",
+    "title": "Several videos on one page",
+    "section": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani",
+    "text": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about building SDTM datasets from metadata.\n\n\nCore idea ▶ 3:02\nFour inputs feed build_sdtm() and its ten steps."
+  },
+  {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Video Sync for Quarto",
@@ -74,14 +102,14 @@
     "href": "index.html#write",
     "title": "Video Sync for Quarto",
     "section": "Write the notes",
-    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url&gt; &gt;}}\n\nOutputs a lazy youtube-nocookie.com embed in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: title=\"…\", collapse=false (the bare 16:9 player), and start=&lt;seconds&gt;.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;. The time can be m:ss, h:mm:ss or plain seconds. The id comes from id=…, else the last video-sync embed above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
+    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url&gt; &gt;}}\n\nOutputs a lazy youtube-nocookie.com embed in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: title=\"…\", collapse=false (the bare 16:9 player), and start=&lt;seconds&gt;.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;. The time can be m:ss, h:mm:ss or plain seconds. The id comes from id=…, else the nearest video-sync embed above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
   },
   {
     "objectID": "index.html#multi",
     "href": "index.html#multi",
     "title": "Video Sync for Quarto",
     "section": "Several videos on one page",
-    "text": "Several videos on one page\nIf each ## section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers ▶ Switch to: for the talk you’ve scrolled to."
+    "text": "Several videos on one page\nIf each ## section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers ▶ Switch to: for the talk you’ve scrolled to. Talks can also be # sections, and the ### heading you’re reading shows under the talk title. See the several-videos demo."
   },
   {
     "objectID": "index.html#options",

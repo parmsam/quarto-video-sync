@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-61f6a10f06d6e3ecdf84cbe6b4ed2e7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/video-sync-0.1.2/video-sync.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/video-sync-0.2.0/video-sync.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -292,6 +292,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Demo &amp; docs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./multi.html"> 
+<span class="menu-text">Several videos</span></a>
+  </li>  
+</ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/parmsam/quarto-video-sync"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
@@ -477,7 +487,7 @@ Outputs a lazy <code>youtube-nocookie.com</code> embed in a collapsed “▶ Pla
 </dd>
 <dt><code>{{&lt; timestamp &lt;time&gt; &gt;}}</code></dt>
 <dd>
-Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;</code>. The time can be <code>m:ss</code>, <code>h:mm:ss</code> or plain seconds. The id comes from <code>id=…</code>, else the last <code>video-sync</code> embed above it, else <code>video-sync: id:</code> in the front matter. Change the colour with <code>class=text-bg-primary</code>.
+Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;</code>. The time can be <code>m:ss</code>, <code>h:mm:ss</code> or plain seconds. The id comes from <code>id=…</code>, else the nearest <code>video-sync</code> embed above it, else <code>video-sync: id:</code> in the front matter. Change the colour with <code>class=text-bg-primary</code>.
 </dd>
 </dl>
 <p>The shortcodes are optional. The player also finds hand-written <code>youtube-nocookie.com/embed/</code> iframes and Quarto’s built-in <code>{{&lt; video &gt;}}</code> embeds. Any <code>https://youtu.be/&lt;id&gt;?t=N</code> link in a heading counts as a Follow mark.</p>
@@ -497,7 +507,7 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 </section>
 <section id="multi" class="level2">
 <h2 class="anchored" data-anchor-id="multi">Several videos on one page</h2>
-<p>If each <code>##</code> section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers <strong>▶ Switch to:</strong> for the talk you’ve scrolled to.</p>
+<p>If each <code>##</code> section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers <strong>▶ Switch to:</strong> for the talk you’ve scrolled to. Talks can also be <code>#</code> sections, and the <code>###</code> heading you’re reading shows under the talk title. See the <a href="./multi.html">several-videos demo</a>.</p>
 </section>
 <section id="options" class="level2">
 <h2 class="anchored" data-anchor-id="options">Options</h2>
@@ -941,5 +951,5 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 
 
 
-<script src="site_libs/quarto-contrib/video-sync-0.1.2/video-sync.js"></script>
+<script src="site_libs/quarto-contrib/video-sync-0.2.0/video-sync.js"></script>
 </body></html>
