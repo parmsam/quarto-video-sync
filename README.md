@@ -4,6 +4,8 @@ A Quarto extension that keeps a YouTube video in a sticky player in the page's l
 
 <img src="example.png" alt="Sidebar player next to notes with timestamp badges" width="100%"/>
 
+Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ badge, then press **⇣ Follow** in the player.
+
 - **Sticky player:** the page's embed moves into the left margin. It shows the page title, subtitle and the section you're reading.
 - **Timestamp badges:** clicking a `youtu.be/<id>?t=N` link plays from that moment in the sidebar, without leaving the page.
 - **⇣ Follow:** while the video plays, the page scrolls to the section whose badge matches the playback time. It waits a few seconds after you scroll by hand.
@@ -84,4 +86,5 @@ Set `video-sync: false` to turn the extension off for one page.
 
 ## Example
 
-See [example.qmd](example.qmd). Render it with `quarto preview example.qmd`.
+- [example.qmd](example.qmd): a minimal page. Try it with `quarto preview example.qmd`.
+- [index.qmd](index.qmd): the demo and docs page published to GitHub Pages, with `quarto publish gh-pages index.qmd`.

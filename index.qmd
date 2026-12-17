@@ -1,0 +1,145 @@
+---
+title: "Video Sync for Quarto"
+subtitle: "A sticky YouTube player that follows your notes"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    theme:
+      light: cosmo
+      dark: darkly
+filters:
+  - video-sync
+---
+
+`video-sync` is a [Quarto](https://quarto.org) extension for writing notes on a YouTube video.
+
+- **Sticky player:** the video stays in a player in the left margin while you scroll.
+- **Timestamp badges:** clicking a `▶ mm:ss` badge plays from that moment in the sidebar, without leaving the page.
+- **⇣ Follow:** the page scrolls to the section that's playing.
+
+Source and issues: <https://github.com/parmsam/quarto-video-sync>
+
+::: {.callout-tip}
+## Try it
+The player is already in the left margin, or in the bottom-left corner on a phone.
+
+1. Click any **▶** badge in the demo below. The video starts at that moment, in the sidebar.
+2. Press **⇣ Follow** in the player. While the video plays, the page scrolls to the section being discussed. Scroll by hand and it backs off for a few seconds.
+3. Drag the player's right edge to resize it. If it gets wider than the margin, the text moves right. Double-click the edge to reset the width.
+:::
+
+# Live demo
+
+These are short notes on *The Secret Reason Everything Is Getting Worse* by Two Cents (PBS Digital Studios), an 11-minute explainer on private-equity leveraged buyouts. The embed below comes from `{{{< video-sync JUjcoI1iOgU >}}}`. Each heading badge comes from `{{{< timestamp m:ss >}}}`.
+
+{{< video-sync JUjcoI1iOgU >}}
+
+## What private equity is {{< timestamp 0:00 >}} {#what-is-pe}
+
+Technically, private equity is wealthy investors owning stakes in companies that aren't on the stock market. Critics use the term as shorthand for one strategy: the **leveraged buyout**.
+
+## The leveraged buyout {{< timestamp 1:16 >}} {#lbo}
+
+The hosts walk a fictional noodle chain, *Judy's Noodles*, through a buyout:
+
+1. Buy the business mostly with **borrowed** money, and borrow a little extra to pay the investors dividends right away.
+2. Put the debt on the company's books, which leaves it with **five times** its old debt. The restaurant then pays the investors rent on its own building.
+3. Cut costs: frozen food instead of the 10-hour broth, cheaper staff, prices up 15%, and kiosks instead of servers.
+4. Make the company borrow again to pay the investors a second round of dividends.
+
+### The exit {{< timestamp 3:45 >}} {#exit}
+
+The plan is to resell in **3–7 years**. If the business fails, the investors have already been paid in dividends, and they aren't liable for the debt that's left.
+
+## Boom years {{< timestamp 4:15 >}} {#boom}
+
+US buyout deal value hit **$397 billion in 2025**. Blackstone's 2007 purchase of Hilton was a big win, while Toys R Us, Red Lobster and Joann Fabrics went under.
+
+## Healthcare {{< timestamp 4:58 >}} {#healthcare}
+
+Private-equity investment in healthcare has grown **20-fold**. In the video's figures, PE-owned nursing homes have higher death rates and more ER visits, and **90%** of "financially stressed" healthcare companies are PE-owned.
+
+## A short history of capitalism {{< timestamp 5:41 >}} {#history}
+
+The hosts trace four stages:
+
+- **Family capitalism** and **managerial capitalism**, both of which assumed duties to many stakeholders.
+- **Finance capitalism** and **shareholder-value capitalism**, from the late '70s, which held that a business's only duty is to its shareholders.
+
+## The "turbocharged mutation" {{< timestamp 7:20 >}} {#turbocharged}
+
+The hosts call the leveraged buyout "a turbocharged mutation of shareholder value capitalism". The investors pay themselves before they know whether the plan works, so the workers, customers and suppliers carry the risk.
+
+## Interest rates {{< timestamp 8:49 >}} {#rates}
+
+Buyouts run on cheap debt. With rates high, firms hold **33,000+** unsold companies, and their investors have made about **6.4%** since 2021. The hosts wrap up at {{< timestamp 9:25 >}}. That badge is in running text rather than a heading, so it plays in the sidebar but isn't a Follow mark.
+
+# Usage
+
+## Install {#install}
+
+```bash
+quarto add parmsam/quarto-video-sync
+```
+
+This installs the extension under `_extensions/`. If you use version control, check that folder in.
+
+## Add the filter {#filter}
+
+Add the filter to a page's front matter, or to `_quarto.yml` for a whole site:
+
+```yaml
+filters:
+  - video-sync
+```
+
+## Write the notes {#write}
+
+```markdown
+{{{< video-sync JUjcoI1iOgU >}}}
+
+## The leveraged buyout {{{< timestamp 1:16 >}}} {#lbo}
+
+### The exit {{{< timestamp 3:45 >}}} {#exit}
+
+A timestamp also works in running text: {{{< timestamp 9:25 >}}}.
+```
+
+`{{{< video-sync <id-or-url> >}}}`
+:   Outputs a lazy `youtube-nocookie.com` embed in a collapsed "▶ Play recording here" callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: `title="…"`, `collapse=false` (the bare 16:9 player), and `start=<seconds>`.
+
+`{{{< timestamp <time> >}}}`
+:   Outputs a `▶ m:ss` badge linking to `https://youtu.be/<id>?t=<seconds>`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The id comes from `id=…`, else the last `video-sync` embed above it, else `video-sync: id:` in the front matter. Change the colour with `class=text-bg-primary`.
+
+The shortcodes are optional. The player also finds hand-written `youtube-nocookie.com/embed/` iframes and Quarto's built-in `{{{< video >}}}` embeds. Any `https://youtu.be/<id>?t=N` link in a heading counts as a Follow mark.
+
+::: {.callout-note}
+## Give badge headings an `{#id}`
+Without one, Quarto would build the anchor from the shortcode's placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading.
+:::
+
+## Several videos on one page {#multi}
+
+If each `##` section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers **▶ Switch to:** for the talk you've scrolled to.
+
+## Options {#options}
+
+All options are optional, set under `video-sync:` in the front matter or in `_quarto.yml`:
+
+```yaml
+video-sync:
+  follow: true      # Follow on by default (a reader's own choice is remembered)
+  max-width: 960    # widest the player can be dragged, in px
+  min-width: 220    # narrowest docked player; below this it floats in the corner
+  min-text: 560     # narrowest the text column may be squeezed to
+  id: JUjcoI1iOgU   # default video for {{{< timestamp >}}}
+```
+
+Set `video-sync: false` to turn it off for one page.
+
+## Notes {#notes}
+
+- **Serve over http(s).** YouTube refuses embeds on pages opened as `file://` (Error 153). On those pages, play opens YouTube in a new tab instead. Use `quarto preview` or any web server.
+- **Follow mode** reads the playback time through the embed's `postMessage` API. The sidebar player turns on `enablejsapi=1` itself.
+- The player's width, Follow state, and whether it's hidden are saved in `localStorage`. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.
