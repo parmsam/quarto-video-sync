@@ -18,28 +18,46 @@ Pass a video file to `{{{< video-sync >}}}` instead of a YouTube id. The file pl
 
 Each badge links to `media/demo-clip.webm#t=30`, a standard media fragment. The sidebar player plays it in place. Without the extension, the link still opens the file at that time.
 
+Each section below starts with a frame from its chapter, the way you might paste a slide into your notes. They're ordinary images, exported once with ffmpeg:
+
+```bash
+ffmpeg -ss 30 -i media/demo-clip.webm -frames:v 1 -vf scale=800:-2 media/frames/t030.jpg
+```
+
 {{< video-sync media/demo-clip.webm >}}
 
 ## Introduction {{< timestamp 0:00 >}} {#intro}
+
+![](media/frames/t000.jpg){fig-alt="Frame of the demo clip at the start of the Introduction chapter."}
 
 Files ending in `.mp4`, `.webm`, `.ogv`, `.mov` or `.m4v` count as video files. They can be relative paths or full URLs. Pass `poster=image.jpg` for a thumbnail. Without one, the player shows a frame from the file.
 
 ## The sticky player {{< timestamp 0:15 >}} {#sticky}
 
+![](media/frames/t015.jpg){fig-alt="Frame of the demo clip at the start of the chapter on the sticky player."}
+
 The player picks up any `<video>` on the page. That includes Quarto's own `{{{< video clip.mp4 >}}}` shortcode and a `<video>` tag written by hand.
 
 ## Timestamp badges {{< timestamp 0:30 >}} {#badges}
+
+![](media/frames/t030.jpg){fig-alt="Frame of the demo clip at the start of the Timestamp badges chapter."}
 
 Click a badge and the sidebar seeks to that time without reloading the file.
 
 ## Follow mode {{< timestamp 0:45 >}} {#follow}
 
+![](media/frames/t045.jpg){fig-alt="Frame of the demo clip at the start of the Follow mode chapter."}
+
 Turn on **⇣ Follow** and press play. The page scrolls to each chapter as the clip reaches it. For a file, Follow mode reads the time straight from the `<video>`, so it works even when the page is opened from disk.
 
 ## Several videos {{< timestamp 1:00 >}} {#several}
 
+![](media/frames/t060.jpg){fig-alt="Frame of the demo clip at the start of the Several videos chapter."}
+
 Files and YouTube videos can share a page, one per `##` section, as on the [several-videos demo](multi.qmd). **▶ Switch to:** works the same for both.
 
 ## Wrap-up {{< timestamp 1:15 >}} {#wrap-up}
+
+![](media/frames/t075.jpg){fig-alt="Frame of the demo clip at the start of the Wrap-up chapter."}
 
 The last badge on the page. Each `{{{< timestamp >}}}` uses the nearest video above it.

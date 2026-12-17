@@ -84,6 +84,12 @@ Give `{{< video-sync >}}` a file instead of a YouTube id: a relative path or a f
 - Files also play, and Follow, on pages opened from disk (`file://`), where YouTube can't.
 - Files and YouTube videos can share a page, one per section. `id=` and the front-matter `id:` take a file too.
 
+Tip: to add a slide or frame to your notes, export it once with ffmpeg and include it as an ordinary image under its heading, as the [video files demo](https://parmsam.github.io/quarto-video-sync/files.html) does:
+
+```bash
+ffmpeg -ss 30 -i media/lecture.mp4 -frames:v 1 -vf scale=800:-2 media/frames/t030.jpg
+```
+
 ### `{{< video-sync <id-or-url-or-file> >}}`
 
 Outputs the video inside a collapsed callout titled "▶ Play recording here". The sidebar player picks it up from there. It accepts a YouTube id or URL (a lazy `youtube-nocookie.com` embed), or a video file (a `<video>`).
