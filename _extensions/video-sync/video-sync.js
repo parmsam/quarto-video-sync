@@ -101,6 +101,18 @@ function init() {
       window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
       return;
     }
+    // Same video already loaded: seek inside it. Reloading the iframe would make
+    // YouTube treat every jump as a fresh view (and serve another pre-roll ad).
+    const cur = media.querySelector("iframe");
+    if (playing === t && cur && cur.contentWindow) {
+      const cmd = (func, args) => cur.contentWindow.postMessage(
+        JSON.stringify({ event: "command", func, args: args || [] }), "*");
+      if (start != null) cmd("seekTo", [start, true]);
+      cmd("playVideo");
+      lastTarget = null;
+      render();
+      return;
+    }
     playing = t;
     const s = start ? `&start=${start}` : "";
     const api = `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;

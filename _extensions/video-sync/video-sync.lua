@@ -48,7 +48,7 @@ function Meta(meta)
 
   quarto.doc.add_html_dependency({
     name = "video-sync",
-    version = "0.1.0",
+    version = "0.1.1",
     scripts = { { path = "video-sync.js", afterBody = true } },
     stylesheets = { "video-sync.css" },
   })
