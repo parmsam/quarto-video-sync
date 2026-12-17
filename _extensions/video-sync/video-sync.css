@@ -42,7 +42,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  position: relative;
+  /* Keep Bootstrap's .ratio > * position: absolute; it also anchors .vs-thumb-frame. */
   background-color: #000;
 }
 /* A frame from a video file with no poster, behind the play button. */
