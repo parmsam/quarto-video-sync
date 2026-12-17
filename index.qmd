@@ -1,6 +1,6 @@
 ---
 title: "Video Sync for Quarto"
-subtitle: "A sticky YouTube player that follows your notes"
+subtitle: "A sticky video player that follows your notes"
 format:
   html:
     toc: true
@@ -12,7 +12,7 @@ filters:
   - video-sync
 ---
 
-`video-sync` is a [Quarto](https://quarto.org) extension for writing notes on a YouTube video.
+`video-sync` is a [Quarto](https://quarto.org) extension for writing notes on a video: a YouTube video, or a video file such as an `.mp4` or `.webm`.
 
 - **Sticky player:** the video stays in a player in the left margin while you scroll.
 - **Timestamp badges:** clicking a `▶ mm:ss` badge plays from that moment in the sidebar, without leaving the page.
@@ -106,13 +106,13 @@ filters:
 A timestamp also works in running text: {{{< timestamp 9:25 >}}}.
 ```
 
-`{{{< video-sync <id-or-url> >}}}`
-:   Outputs a lazy `youtube-nocookie.com` embed in a collapsed "▶ Play recording here" callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: `title="…"`, `collapse=false` (the bare 16:9 player), and `start=<seconds>`.
+`{{{< video-sync <id-or-url-or-file> >}}}`
+:   Outputs the video in a collapsed "▶ Play recording here" callout, for the sidebar player to pick up. It takes a YouTube id or URL (a lazy `youtube-nocookie.com` embed), or a video file (a `<video>`). Options: `title="…"`, `collapse=false` (the bare 16:9 player), `start=<seconds>`, and `poster=<image>` for files.
 
 `{{{< timestamp <time> >}}}`
-:   Outputs a `▶ m:ss` badge linking to `https://youtu.be/<id>?t=<seconds>`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The id comes from `id=…`, else the nearest `video-sync` embed above it, else `video-sync: id:` in the front matter. Change the colour with `class=text-bg-primary`.
+:   Outputs a `▶ m:ss` badge linking to `https://youtu.be/<id>?t=<seconds>`, or to `<file>#t=<seconds>` for a video file. The time can be `m:ss`, `h:mm:ss` or plain seconds. The video comes from `id=…` (an id or a file), else the nearest video above it, else `video-sync: id:` in the front matter. Change the colour with `class=text-bg-primary`.
 
-The shortcodes are optional. The player also finds hand-written `youtube-nocookie.com/embed/` iframes and Quarto's built-in `{{{< video >}}}` embeds. Any `https://youtu.be/<id>?t=N` link in a heading counts as a Follow mark.
+The shortcodes are optional. The player also finds hand-written `youtube-nocookie.com/embed/` iframes, `<video>` tags, and Quarto's built-in `{{{< video >}}}` embeds. Any `https://youtu.be/<id>?t=N` or `<file>#t=N` link in a heading counts as a Follow mark.
 
 ::: {.callout-note}
 ## Give badge headings an `{#id}`
@@ -122,6 +122,18 @@ Without one, Quarto would build the anchor from the shortcode's placeholder text
 ## Several videos on one page {#multi}
 
 If each `##` section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers **▶ Switch to:** for the talk you've scrolled to. Talks can also be `#` sections, and the `###` heading you're reading shows under the talk title. See the [several-videos demo](multi.qmd).
+
+## Video files {#files}
+
+Give `{{{< video-sync >}}}` a file instead of a YouTube id: a relative path or a full URL ending in `.mp4`, `.webm`, `.ogv`, `.mov` or `.m4v`.
+
+```markdown
+{{{< video-sync media/lecture.mp4 poster=media/lecture.jpg >}}}
+
+## Results {{{< timestamp 12:30 >}}} {#results}
+```
+
+The file plays in the browser's own player. Badges link to `media/lecture.mp4#t=750`, which still opens at the right time without the extension. A local file is copied to the site's output with the page. Unlike YouTube, files also play on pages opened from disk, including Follow mode. Files and YouTube videos can share a page. See the [video files demo](files.qmd).
 
 ## Options {#options}
 
@@ -133,13 +145,13 @@ video-sync:
   max-width: 960    # widest the player can be dragged, in px
   min-width: 220    # narrowest docked player; below this it floats in the corner
   min-text: 560     # narrowest the text column may be squeezed to
-  id: JUjcoI1iOgU   # default video for {{{< timestamp >}}}
+  id: JUjcoI1iOgU   # default video for {{{< timestamp >}}} (an id or a file)
 ```
 
 Set `video-sync: false` to turn it off for one page.
 
 ## Notes {#notes}
 
-- **Serve over http(s).** YouTube refuses embeds on pages opened as `file://` (Error 153). On those pages, play opens YouTube in a new tab instead. Use `quarto preview` or any web server.
-- **Follow mode** reads the playback time through the embed's `postMessage` API. The sidebar player turns on `enablejsapi=1` itself.
+- **Serve YouTube pages over http(s).** YouTube refuses embeds on pages opened as `file://` (Error 153). On those pages, play opens YouTube in a new tab instead. Use `quarto preview` or any web server. Video files don't have this limit.
+- **Follow mode** reads the playback time through YouTube's `postMessage` API (the sidebar player turns on `enablejsapi=1` itself), or straight from the `<video>` for a file.
 - The player's width, Follow state, and whether it's hidden are saved in `localStorage`. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.

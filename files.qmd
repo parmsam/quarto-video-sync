@@ -1,0 +1,45 @@
+---
+title: "Video files"
+subtitle: "The same sticky player, for an .mp4 or .webm instead of YouTube"
+format:
+  html:
+    toc: true
+filters:
+  - video-sync
+---
+
+Pass a video file to `{{{< video-sync >}}}` instead of a YouTube id. The file plays in the browser's own player, so it works offline and from a page opened from disk. The clip on this page is a 90-second WebM made for this demo, with six chapters.
+
+```markdown
+{{{< video-sync media/demo-clip.webm >}}}
+
+## Timestamp badges {{{< timestamp 0:30 >}}} {#badges}
+```
+
+Each badge links to `media/demo-clip.webm#t=30`, a standard media fragment. The sidebar player plays it in place. Without the extension, the link still opens the file at that time.
+
+{{< video-sync media/demo-clip.webm >}}
+
+## Introduction {{< timestamp 0:00 >}} {#intro}
+
+Files ending in `.mp4`, `.webm`, `.ogv`, `.mov` or `.m4v` count as video files. They can be relative paths or full URLs. Pass `poster=image.jpg` for a thumbnail. Without one, the player shows a frame from the file.
+
+## The sticky player {{< timestamp 0:15 >}} {#sticky}
+
+The player picks up any `<video>` on the page. That includes Quarto's own `{{{< video clip.mp4 >}}}` shortcode and a `<video>` tag written by hand.
+
+## Timestamp badges {{< timestamp 0:30 >}} {#badges}
+
+Click a badge and the sidebar seeks to that time without reloading the file.
+
+## Follow mode {{< timestamp 0:45 >}} {#follow}
+
+Turn on **⇣ Follow** and press play. The page scrolls to each chapter as the clip reaches it. For a file, Follow mode reads the time straight from the `<video>`, so it works even when the page is opened from disk.
+
+## Several videos {{< timestamp 1:00 >}} {#several}
+
+Files and YouTube videos can share a page, one per `##` section, as on the [several-videos demo](multi.qmd). **▶ Switch to:** works the same for both.
+
+## Wrap-up {{< timestamp 1:15 >}} {#wrap-up}
+
+The last badge on the page. Each `{{{< timestamp >}}}` uses the nearest video above it.
