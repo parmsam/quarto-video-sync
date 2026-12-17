@@ -4,49 +4,49 @@
     "href": "files.html",
     "title": "Video files",
     "section": "",
-    "text": "Pass a video file to {{&lt; video-sync &gt;}} instead of a YouTube id. The file plays in the browser’s own player, so it works offline and from a page opened from disk. The clip on this page is a 90-second WebM made for this demo, with six chapters.\nEach badge links to media/demo-clip.webm#t=30, a standard media fragment. The sidebar player plays it in place. Without the extension, the link still opens the file at that time."
+    "text": "Pass a video file to {{&lt; video-sync &gt;}} instead of a YouTube id. The file plays in the browser’s own player, so it works offline and from a page opened from disk. The clip on this page is a 90-second WebM made for this demo, with six chapters.\nEach badge links to media/demo-clip.webm#t=30, a standard media fragment. The sidebar player plays it in place. Without the extension, the link still opens the file at that time.\nEach section below starts with a frame from its chapter, the way you might paste a slide into your notes. They’re ordinary images, exported once with ffmpeg:"
   },
   {
     "objectID": "files.html#intro",
     "href": "files.html#intro",
     "title": "Video files",
     "section": "Introduction ▶ 0:00",
-    "text": "Introduction ▶ 0:00\nFiles ending in .mp4, .webm, .ogv, .mov or .m4v count as video files. They can be relative paths or full URLs. Pass poster=image.jpg for a thumbnail. Without one, the player shows a frame from the file."
+    "text": "Introduction ▶ 0:00\n\nFiles ending in .mp4, .webm, .ogv, .mov or .m4v count as video files. They can be relative paths or full URLs. Pass poster=image.jpg for a thumbnail. Without one, the player shows a frame from the file."
   },
   {
     "objectID": "files.html#sticky",
     "href": "files.html#sticky",
     "title": "Video files",
     "section": "The sticky player ▶ 0:15",
-    "text": "The sticky player ▶ 0:15\nThe player picks up any &lt;video&gt; on the page. That includes Quarto’s own {{&lt; video clip.mp4 &gt;}} shortcode and a &lt;video&gt; tag written by hand."
+    "text": "The sticky player ▶ 0:15\n\nThe player picks up any &lt;video&gt; on the page. That includes Quarto’s own {{&lt; video clip.mp4 &gt;}} shortcode and a &lt;video&gt; tag written by hand."
   },
   {
     "objectID": "files.html#badges",
     "href": "files.html#badges",
     "title": "Video files",
     "section": "Timestamp badges ▶ 0:30",
-    "text": "Timestamp badges ▶ 0:30\nClick a badge and the sidebar seeks to that time without reloading the file."
+    "text": "Timestamp badges ▶ 0:30\n\nClick a badge and the sidebar seeks to that time without reloading the file."
   },
   {
     "objectID": "files.html#follow",
     "href": "files.html#follow",
     "title": "Video files",
     "section": "Follow mode ▶ 0:45",
-    "text": "Follow mode ▶ 0:45\nTurn on ⇣ Follow and press play. The page scrolls to each chapter as the clip reaches it. For a file, Follow mode reads the time straight from the &lt;video&gt;, so it works even when the page is opened from disk."
+    "text": "Follow mode ▶ 0:45\n\nTurn on ⇣ Follow and press play. The page scrolls to each chapter as the clip reaches it. For a file, Follow mode reads the time straight from the &lt;video&gt;, so it works even when the page is opened from disk."
   },
   {
     "objectID": "files.html#several",
     "href": "files.html#several",
     "title": "Video files",
     "section": "Several videos ▶ 1:00",
-    "text": "Several videos ▶ 1:00\nFiles and YouTube videos can share a page, one per ## section, as on the several-videos demo. ▶ Switch to: works the same for both."
+    "text": "Several videos ▶ 1:00\n\nFiles and YouTube videos can share a page, one per ## section, as on the several-videos demo. ▶ Switch to: works the same for both."
   },
   {
     "objectID": "files.html#wrap-up",
     "href": "files.html#wrap-up",
     "title": "Video files",
     "section": "Wrap-up ▶ 1:15",
-    "text": "Wrap-up ▶ 1:15\nThe last badge on the page. Each {{&lt; timestamp &gt;}} uses the nearest video above it."
+    "text": "Wrap-up ▶ 1:15\n\nThe last badge on the page. Each {{&lt; timestamp &gt;}} uses the nearest video above it."
   },
   {
     "objectID": "index.html",
