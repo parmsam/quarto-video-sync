@@ -1,0 +1,100 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Video Sync for Quarto",
+    "section": "",
+    "text": "video-sync is a Quarto extension for writing notes on a YouTube video.\nSource and issues: https://github.com/parmsam/quarto-video-sync"
+  },
+  {
+    "objectID": "index.html#what-is-pe",
+    "href": "index.html#what-is-pe",
+    "title": "Video Sync for Quarto",
+    "section": "What private equity is ▶ 0:00",
+    "text": "What private equity is ▶ 0:00\nTechnically, private equity is wealthy investors owning stakes in companies that aren’t on the stock market. Critics use the term as shorthand for one strategy: the leveraged buyout."
+  },
+  {
+    "objectID": "index.html#lbo",
+    "href": "index.html#lbo",
+    "title": "Video Sync for Quarto",
+    "section": "The leveraged buyout ▶ 1:16",
+    "text": "The leveraged buyout ▶ 1:16\nThe hosts walk a fictional noodle chain, Judy’s Noodles, through a buyout:\n\nBuy the business mostly with borrowed money, and borrow a little extra to pay the investors dividends right away.\nPut the debt on the company’s books, which leaves it with five times its old debt. The restaurant then pays the investors rent on its own building.\nCut costs: frozen food instead of the 10-hour broth, cheaper staff, prices up 15%, and kiosks instead of servers.\nMake the company borrow again to pay the investors a second round of dividends.\n\n\nThe exit ▶ 3:45\nThe plan is to resell in 3–7 years. If the business fails, the investors have already been paid in dividends, and they aren’t liable for the debt that’s left."
+  },
+  {
+    "objectID": "index.html#boom",
+    "href": "index.html#boom",
+    "title": "Video Sync for Quarto",
+    "section": "Boom years ▶ 4:15",
+    "text": "Boom years ▶ 4:15\nUS buyout deal value hit $397 billion in 2025. Blackstone’s 2007 purchase of Hilton was a big win, while Toys R Us, Red Lobster and Joann Fabrics went under."
+  },
+  {
+    "objectID": "index.html#healthcare",
+    "href": "index.html#healthcare",
+    "title": "Video Sync for Quarto",
+    "section": "Healthcare ▶ 4:58",
+    "text": "Healthcare ▶ 4:58\nPrivate-equity investment in healthcare has grown 20-fold. In the video’s figures, PE-owned nursing homes have higher death rates and more ER visits, and 90% of “financially stressed” healthcare companies are PE-owned."
+  },
+  {
+    "objectID": "index.html#history",
+    "href": "index.html#history",
+    "title": "Video Sync for Quarto",
+    "section": "A short history of capitalism ▶ 5:41",
+    "text": "A short history of capitalism ▶ 5:41\nThe hosts trace four stages:\n\nFamily capitalism and managerial capitalism, both of which assumed duties to many stakeholders.\nFinance capitalism and shareholder-value capitalism, from the late ’70s, which held that a business’s only duty is to its shareholders."
+  },
+  {
+    "objectID": "index.html#turbocharged",
+    "href": "index.html#turbocharged",
+    "title": "Video Sync for Quarto",
+    "section": "The “turbocharged mutation” ▶ 7:20",
+    "text": "The “turbocharged mutation” ▶ 7:20\nThe hosts call the leveraged buyout “a turbocharged mutation of shareholder value capitalism”. The investors pay themselves before they know whether the plan works, so the workers, customers and suppliers carry the risk."
+  },
+  {
+    "objectID": "index.html#rates",
+    "href": "index.html#rates",
+    "title": "Video Sync for Quarto",
+    "section": "Interest rates ▶ 8:49",
+    "text": "Interest rates ▶ 8:49\nBuyouts run on cheap debt. With rates high, firms hold 33,000+ unsold companies, and their investors have made about 6.4% since 2021. The hosts wrap up at ▶ 9:25. That badge is in running text rather than a heading, so it plays in the sidebar but isn’t a Follow mark."
+  },
+  {
+    "objectID": "index.html#install",
+    "href": "index.html#install",
+    "title": "Video Sync for Quarto",
+    "section": "Install",
+    "text": "Install\nquarto add parmsam/quarto-video-sync\nThis installs the extension under _extensions/. If you use version control, check that folder in."
+  },
+  {
+    "objectID": "index.html#filter",
+    "href": "index.html#filter",
+    "title": "Video Sync for Quarto",
+    "section": "Add the filter",
+    "text": "Add the filter\nAdd the filter to a page’s front matter, or to _quarto.yml for a whole site:\nfilters:\n  - video-sync"
+  },
+  {
+    "objectID": "index.html#write",
+    "href": "index.html#write",
+    "title": "Video Sync for Quarto",
+    "section": "Write the notes",
+    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url&gt; &gt;}}\n\nOutputs a lazy youtube-nocookie.com embed in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: title=\"…\", collapse=false (the bare 16:9 player), and start=&lt;seconds&gt;.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;. The time can be m:ss, h:mm:ss or plain seconds. The id comes from id=…, else the last video-sync embed above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
+  },
+  {
+    "objectID": "index.html#multi",
+    "href": "index.html#multi",
+    "title": "Video Sync for Quarto",
+    "section": "Several videos on one page",
+    "text": "Several videos on one page\nIf each ## section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers ▶ Switch to: for the talk you’ve scrolled to."
+  },
+  {
+    "objectID": "index.html#options",
+    "href": "index.html#options",
+    "title": "Video Sync for Quarto",
+    "section": "Options",
+    "text": "Options\nAll options are optional, set under video-sync: in the front matter or in _quarto.yml:\nvideo-sync:\n  follow: true      # Follow on by default (a reader's own choice is remembered)\n  max-width: 960    # widest the player can be dragged, in px\n  min-width: 220    # narrowest docked player; below this it floats in the corner\n  min-text: 560     # narrowest the text column may be squeezed to\n  id: JUjcoI1iOgU   # default video for {{&lt; timestamp &gt;}}\nSet video-sync: false to turn it off for one page."
+  },
+  {
+    "objectID": "index.html#notes",
+    "href": "index.html#notes",
+    "title": "Video Sync for Quarto",
+    "section": "Notes",
+    "text": "Notes\n\nServe over http(s). YouTube refuses embeds on pages opened as file:// (Error 153). On those pages, play opens YouTube in a new tab instead. Use quarto preview or any web server.\nFollow mode reads the playback time through the embed’s postMessage API. The sidebar player turns on enablejsapi=1 itself.\nThe player’s width, Follow state, and whether it’s hidden are saved in localStorage. The styles use Bootstrap variables, so the player follows the site theme, including dark mode."
+  }
+]
