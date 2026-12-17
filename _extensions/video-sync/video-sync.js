@@ -101,10 +101,10 @@ function init() {
       window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
       return;
     }
-    // Same video already loaded: seek inside it. Reloading the iframe would make
+    // Same video already loaded (and its player ready): seek inside it. Reloading the iframe would make
     // YouTube treat every jump as a fresh view (and serve another pre-roll ad).
     const cur = media.querySelector("iframe");
-    if (playing === t && cur && cur.contentWindow) {
+    if (playing === t && cur && cur.contentWindow && cur.dataset.ready) {
       const cmd = (func, args) => cur.contentWindow.postMessage(
         JSON.stringify({ event: "command", func, args: args || [] }), "*");
       if (start != null) cmd("seekTo", [start, true]);
@@ -301,6 +301,7 @@ function init() {
     if (!f || e.source !== f.contentWindow || !playing) return;
     let d;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    f.dataset.ready = "1";   // the player is talking, so it will take seekTo commands
     const time = d && d.info && d.info.currentTime;
     if (follow && typeof time === "number") track(time);
   });
