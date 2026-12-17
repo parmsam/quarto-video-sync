@@ -7,7 +7,7 @@ format:
     toc-depth: 2
     theme:
       light: cosmo
-      dark: darkly
+      dark: [darkly, dark.scss]
 filters:
   - video-sync
 ---

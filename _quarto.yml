@@ -1,0 +1,14 @@
+project:
+  type: website
+  render:
+    - index.qmd
+
+website:
+  title: "Video Sync for Quarto"
+  site-url: https://parmsam.github.io/quarto-video-sync/
+  repo-url: https://github.com/parmsam/quarto-video-sync
+  navbar:
+    right:
+      - icon: github
+        href: https://github.com/parmsam/quarto-video-sync
+        aria-label: GitHub repository

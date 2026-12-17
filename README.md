@@ -87,4 +87,4 @@ Set `video-sync: false` to turn the extension off for one page.
 ## Example
 
 - [example.qmd](example.qmd): a minimal page. Try it with `quarto preview example.qmd`.
-- [index.qmd](index.qmd): the demo and docs page published to GitHub Pages, with `quarto publish gh-pages index.qmd`.
+- [index.qmd](index.qmd): the demo and docs page. It's a one-page website (see `_quarto.yml`), published to GitHub Pages with `quarto publish gh-pages`.

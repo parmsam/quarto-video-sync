@@ -1,0 +1,4 @@
+/*-- scss:defaults --*/
+// darkly keeps Bootstrap's light code background on inline code outside <p>
+// (definition lists, callout titles); match the dark one Quarto uses in paragraphs.
+$code-bg: rgba(67, 67, 67, 0.65);
