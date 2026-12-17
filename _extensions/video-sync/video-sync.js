@@ -28,39 +28,43 @@ function init() {
 <button type="button" id="video-sync-show" class="btn btn-sm btn-secondary" title="Show player" hidden>▶ Player</button>`);
   const box = document.getElementById("video-sync");
 
-  // One entry per talk section that embeds a recording.
-  const talks = [...main.querySelectorAll("section.level2[id]")].flatMap((sec) => {
-    const frame = sec.querySelector('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]');
-    const h2 = sec.querySelector(":scope > h2");
-    if (!frame || !h2) return [];
+  // One entry per video. An embed inside a `#`/`##` section belongs to that section (a talk);
+  // one above the first section belongs to the page, titled from the title block.
+  const EMBED = 'iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]';
+  const headingText = (h) => [...h.childNodes]
+    .filter((n) => !(n.classList && (n.classList.contains("anchorjs-link") || n.classList.contains("badge"))))
+    .map((n) => n.textContent).join("").trim();
+  const frames = [...main.querySelectorAll(EMBED)];
+  const talks = [];
+  for (const frame of frames) {
     const id = frame.src.split("/embed/")[1].split(/[?#]/)[0];
-    const text = [...h2.childNodes].filter((n) => !(n.classList && n.classList.contains("anchorjs-link")))
-      .map((n) => n.textContent).join("").trim();
-    const cut = text.lastIndexOf(" - ");
-    return [{ sec, id, title: cut > 0 ? text.slice(0, cut) : text, speaker: cut > 0 ? text.slice(cut + 3) : "" }];
-  });
-  // Single-video page: the one embed sits above the first section, so use the page title.
-  if (!talks.length) {
-    const frame = main.querySelector('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]');
-    if (!frame) return;
-    const id = frame.src.split("/embed/")[1].split(/[?#]/)[0];
-    const h1 = document.querySelector("#title-block-header h1.title, main h1.title");
-    const sub = document.querySelector("#title-block-header .subtitle");
-    const head = document.getElementById("title-block-header") || main;
-    if (!head.id) head.id = "vs-top";
-    talks.push({ sec: head, id, title: h1 ? h1.textContent.trim() : document.title,
-                 speaker: sub ? sub.textContent.trim() : "" });
+    const sec = frames.length > 1 && (frame.closest("section.level2[id]") || frame.closest("section.level1[id]"));
+    const h = sec && sec.querySelector(":scope > h1, :scope > h2");
+    if (sec && talks.some((x) => x.sec === sec)) continue;   // first embed in a section wins
+    if (h) {
+      const text = headingText(h);
+      const cut = text.lastIndexOf(" - ");   // "Talk title - Speaker"
+      talks.push({ sec, scope: sec, id, title: cut > 0 ? text.slice(0, cut) : text, speaker: cut > 0 ? text.slice(cut + 3) : "" });
+    } else if (!talks.some((x) => x.scope === main)) {
+      const h1 = document.querySelector("#title-block-header h1.title, main h1.title");
+      const sub = document.querySelector("#title-block-header .subtitle");
+      const head = document.getElementById("title-block-header") || main;
+      if (!head.id) head.id = "vs-top";
+      talks.push({ sec: head, scope: main, id, title: h1 ? h1.textContent.trim() : document.title,
+                   speaker: sub ? sub.textContent.trim() : "" });
+    }
   }
-  const single = talks.length === 1;
-  // Chapters: the h2/h3 headings in reading order (single-video pages only).
-  const chapters = single ? [...main.querySelectorAll("section.level2[id], section.level3[id]")]
-    .map((sec) => {
-      const h = sec.querySelector(":scope > h2, :scope > h3");
-      if (!h) return null;
-      const text = [...h.childNodes].filter((n) => !(n.classList && (n.classList.contains("anchorjs-link") || n.classList.contains("badge"))))
-        .map((n) => n.textContent).join("").trim();
-      return { sec, text };
-    }).filter(Boolean) : [];
+  if (!talks.length) return;
+  // Order by position on the page (a page-level embed may sit below the title block's sections).
+  talks.sort((a, b) => a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+  // Chapters: the h2/h3 headings in reading order, each tied to the video whose section holds it.
+  const chapters = [...main.querySelectorAll("section.level2[id], section.level3[id]")].flatMap((sec) => {
+    if (talks.some((x) => x.sec === sec)) return [];
+    const h = sec.querySelector(":scope > h2, :scope > h3");
+    let owner = null;
+    for (const x of talks) if (x.scope.contains(sec)) owner = x;   // innermost (last) wins
+    return h && owner ? [{ sec, text: headingText(h), talk: owner }] : [];
+  });
   const chapterEl = box.querySelector(".vs-chapter");
   let chapter = null;
 
@@ -139,11 +143,12 @@ function init() {
     }
     box.querySelector(".vs-label").textContent = playing ? "Now playing" : "Now reading";
     chapterEl.innerHTML = "";
-    chapterEl.hidden = !chapter;
-    if (chapter) {
+    const shownChapter = chapter && chapter.talk === shown ? chapter : null;   // not under another talk's title
+    chapterEl.hidden = !shownChapter;
+    if (shownChapter) {
       const c = document.createElement("a");
-      c.href = "#" + chapter.sec.id;
-      c.textContent = "§ " + chapter.text;
+      c.href = "#" + shownChapter.sec.id;
+      c.textContent = "§ " + shownChapter.text;
       chapterEl.appendChild(c);
     }
     if (playing && playing !== t) {
@@ -167,7 +172,7 @@ function init() {
     let t = talks[0];
     for (const x of talks) if (x.sec.getBoundingClientRect().top <= line) t = x;
     let c = null;
-    for (const x of chapters) if (x.sec.getBoundingClientRect().top <= line) c = x;
+    for (const x of chapters) if (x.talk === t && x.sec.getBoundingClientRect().top <= line) c = x;
     if (t === current && c === chapter) return;
     const talkChanged = t !== current;
     chapter = c;

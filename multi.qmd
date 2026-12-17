@@ -1,0 +1,59 @@
+---
+title: "Several videos on one page"
+subtitle: "A conference-notes page: one `##` section per talk, each with its own recording"
+format:
+  html:
+    toc: true
+filters:
+  - video-sync
+---
+
+Each `##` section below has its own `{{{< video-sync >}}}` embed. The sidebar player shows the talk you're reading. If you start one talk and then scroll to another, the player keeps playing and offers a **▶ Switch to:** button for the talk in view. The `###` heading you're reading shows under the talk title. Each `{{{< timestamp >}}}` uses the embed above it, so every badge plays its own talk.
+
+Headings written as `Title - Speaker` show the speaker on a second line in the player.
+
+```markdown
+## From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll {#cards}
+
+{{{< video-sync hom6Xb-8l6g >}}}
+
+### Decoupling results from layouts {{{< timestamp 16:35 >}}} {#cards-decoupling}
+```
+
+The talks are from R/Pharma 2026.
+
+## Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher {#genai}
+
+{{< video-sync hPps1SRqBgE >}}
+
+### Opening {{< timestamp 0:00 >}} {#genai-opening}
+
+The talk is about using generative AI in clinical data workflows.
+
+### Build a structured system, not a prompt {{< timestamp 4:15 >}} {#genai-system}
+
+The study agent sits at the centre of five components.
+
+## From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll {#cards}
+
+{{< video-sync hom6Xb-8l6g >}}
+
+### Opening {{< timestamp 0:00 >}} {#cards-opening}
+
+The talk goes from `{cards}` analysis results data to a hierarchical results object.
+
+### Decoupling results from layouts {{< timestamp 16:35 >}} {#cards-decoupling}
+
+The benefits and trade-offs found in the proof of concept.
+
+## Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani {#sdtm}
+
+{{< video-sync fflVqNjGCNA >}}
+
+### Opening {{< timestamp 0:00 >}} {#sdtm-opening}
+
+The talk is about building SDTM datasets from metadata.
+
+### Core idea {{< timestamp 3:02 >}} {#sdtm-core}
+
+Four inputs feed `build_sdtm()` and its ten steps.

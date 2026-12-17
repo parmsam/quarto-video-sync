@@ -110,7 +110,7 @@ A timestamp also works in running text: {{{< timestamp 9:25 >}}}.
 :   Outputs a lazy `youtube-nocookie.com` embed in a collapsed "▶ Play recording here" callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: `title="…"`, `collapse=false` (the bare 16:9 player), and `start=<seconds>`.
 
 `{{{< timestamp <time> >}}}`
-:   Outputs a `▶ m:ss` badge linking to `https://youtu.be/<id>?t=<seconds>`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The id comes from `id=…`, else the last `video-sync` embed above it, else `video-sync: id:` in the front matter. Change the colour with `class=text-bg-primary`.
+:   Outputs a `▶ m:ss` badge linking to `https://youtu.be/<id>?t=<seconds>`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The id comes from `id=…`, else the nearest `video-sync` embed above it, else `video-sync: id:` in the front matter. Change the colour with `class=text-bg-primary`.
 
 The shortcodes are optional. The player also finds hand-written `youtube-nocookie.com/embed/` iframes and Quarto's built-in `{{{< video >}}}` embeds. Any `https://youtu.be/<id>?t=N` link in a heading counts as a Follow mark.
 
@@ -121,7 +121,7 @@ Without one, Quarto would build the anchor from the shortcode's placeholder text
 
 ## Several videos on one page {#multi}
 
-If each `##` section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers **▶ Switch to:** for the talk you've scrolled to.
+If each `##` section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers **▶ Switch to:** for the talk you've scrolled to. Talks can also be `#` sections, and the `###` heading you're reading shows under the talk title. See the [several-videos demo](multi.qmd).
 
 ## Options {#options}
 

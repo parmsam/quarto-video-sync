@@ -1,9 +1,11 @@
 title: Video Sync
 author: parmsam
-version: 0.1.2
+version: 0.2.0
 quarto-required: ">=1.4.0"
 contributes:
   shortcodes:
     - video-sync-shortcodes.lua
   filters:
     - video-sync.lua
+    - path: video-sync-timestamps.lua
+      at: post-quarto

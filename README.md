@@ -1,8 +1,10 @@
 # Video Sync Extension For Quarto
 
-A Quarto extension that keeps a YouTube video in a sticky player in the page's left margin while you read the notes beside it. It's built for video notes: one page per talk, with a `▶ mm:ss` badge on each section heading.
+A Quarto extension that keeps a YouTube video in a sticky player in the page's left margin while you read the notes beside it. It's built for video notes: one talk per page, or a whole conference on one page, with a `▶ mm:ss` badge on each section heading.
 
-<img src="example.png" alt="Sidebar player next to notes with timestamp badges" width="100%"/>
+<img src="example.png" alt="A notes page with three talks. The sticky player in the left margin is playing the first talk and shows a 'Switch to' button for the second talk, which the reader has scrolled to. Section headings carry ▶ timestamp badges." width="100%"/>
+
+*The [several-videos demo](https://parmsam.github.io/quarto-video-sync/multi.html): the first talk keeps playing while you read the second, and **▶ Switch to:** loads the talk in view.*
 
 Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ badge, then press **⇣ Follow** in the player.
 
@@ -10,7 +12,7 @@ Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ 
 - **Timestamp badges:** clicking a `youtu.be/<id>?t=N` link plays from that moment in the sidebar, without leaving the page.
 - **⇣ Follow:** while the video plays, the page scrolls to the section whose badge matches the playback time. It waits a few seconds after you scroll by hand.
 - **Resizable:** drag the player's right edge (or focus it and use the arrow keys). If the player is wider than the margin, the text moves right. Double-click resets the width. Phone-sized windows get a floating corner player instead.
-- **Several videos per page:** if each `##` section has its own embed, the player follows the section in view and offers to switch videos.
+- **Several videos per page:** if each `##` (or `#`) section has its own embed, the player follows the talk in view. While one talk plays, a **▶ Switch to:** button offers the talk you've scrolled to. Each `{{< timestamp >}}` plays its own section's video. Write headings as `Title - Speaker` to show the speaker. See [multi.qmd](multi.qmd).
 - The width, Follow state, and whether the player is hidden are saved in `localStorage`.
 
 ## Installing
@@ -43,6 +45,26 @@ Then embed the video and mark the sections:
 A timestamp also works in running text: {{< timestamp 9:25 >}}.
 ```
 
+### Several videos on one page
+
+Give each talk a `##` section (or `#`) with its own embed. Each badge plays the nearest embed above it:
+
+```markdown
+## From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll {#cards}
+
+{{< video-sync hom6Xb-8l6g >}}
+
+### Decoupling results from layouts {{< timestamp 16:35 >}} {#cards-decoupling}
+
+## Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani {#sdtm}
+
+{{< video-sync fflVqNjGCNA >}}
+
+### Core idea {{< timestamp 3:02 >}} {#sdtm-core}
+```
+
+The player shows the talk you're reading, with the speaker (the text after ` - `) and the `###` section you're in. While one talk plays and you scroll to another, it keeps playing and offers **▶ Switch to:** for the talk in view. Follow mode scrolls only within the talk that's playing.
+
 ### `{{< video-sync <id-or-url> >}}`
 
 Outputs a lazy `youtube-nocookie.com` embed inside a collapsed callout titled "▶ Play recording here". The sidebar player picks it up from there. It accepts a video id or any YouTube URL.
@@ -57,7 +79,7 @@ The player doesn't need the shortcode. It also finds embeds written by hand, and
 
 ### `{{< timestamp <time> >}}`
 
-Outputs a `▶ 1:16` badge that links to `https://youtu.be/<id>?t=76`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The video id comes from `id=...` if given, otherwise from the last `{{< video-sync >}}` above it, otherwise from `video-sync: id:` in the front matter. Pass `class=text-bg-primary` (or any class) to change the badge colour.
+Outputs a `▶ 1:16` badge that links to `https://youtu.be/<id>?t=76`. The time can be `m:ss`, `h:mm:ss` or plain seconds. The video id comes from `id=...` if given, otherwise from the nearest `{{< video-sync >}}` (or other YouTube embed) above it, otherwise from `video-sync: id:` in the front matter. Pass `class=text-bg-primary` (or any class) to change the badge colour.
 
 You can also write the links by hand. Any `https://youtu.be/<id>?t=N` link in a heading counts as a Follow mark, and any such link anywhere on the page plays in the sidebar.
 
@@ -87,4 +109,5 @@ Set `video-sync: false` to turn the extension off for one page.
 ## Example
 
 - [example.qmd](example.qmd): a minimal page. Try it with `quarto preview example.qmd`.
+- [multi.qmd](multi.qmd): several talks on one page, each with its own recording.
 - [index.qmd](index.qmd): the demo and docs page. It's a one-page website (see `_quarto.yml`), published to GitHub Pages with `quarto publish gh-pages`.

@@ -6,10 +6,10 @@
 --
 --   {{< timestamp 1:16 >}}   {{< timestamp 1:02:05 >}}   {{< timestamp 76 >}}
 --       A "▶ 1:16" badge linking to youtu.be/<id>?t=76, which the sidebar player plays in place.
---       The id comes from id=..., else the last {{< video-sync >}} on the page, else
+--       The id comes from id=..., else the nearest {{< video-sync >}} (or YouTube embed) above it, else
 --       `video-sync: {id: ...}` in the front matter.
 
-local last_id = nil
+local PENDING = "vs-pending-id"   -- must match video-sync.lua
 
 local function str(v)
   if v == nil then return nil end
@@ -53,7 +53,6 @@ local function embed(args, kwargs, meta)
   if not quarto.doc.is_format("html") then return pandoc.Null() end
   local id = video_id(str(args[1]))
   if not id then return fail("{{< video-sync >}} needs a YouTube id or URL") end
-  last_id = id
 
   local start = str(kwargs["start"])
   local src = "https://www.youtube-nocookie.com/embed/" .. id .. (start and ("?start=" .. start) or "")
@@ -80,17 +79,18 @@ local function timestamp(args, kwargs, meta)
   local secs = parse_time(raw)
   if not secs then return fail("can't read the time '" .. raw .. "'") end
 
+  -- Without id=..., the video is the nearest {{< video-sync >}} above the badge. Quarto expands
+  -- heading shortcodes in a separate pass, so the order they run in says nothing about where they
+  -- sit: leave a placeholder that the video-sync filter fills in, walking the page in order.
   local cfg = meta["video-sync"]
-  local id = video_id(str(kwargs["id"])) or last_id
-    or (type(cfg) == "table" and video_id(str(cfg.id))) or nil
-  if not id then return fail("{{< timestamp " .. raw .. " >}} has no video: add id=... or a {{< video-sync >}} above it") end
+  local explicit = video_id(str(kwargs["id"]))
+  local fallback = (type(cfg) == "table" and video_id(str(cfg.id))) or ""
+  local id = explicit or PENDING
 
   local label = "▶ " .. fmt_time(secs)
-  if not quarto.doc.is_format("html") then
-    return pandoc.Link(label, "https://youtu.be/" .. id .. "?t=" .. secs)
-  end
-  local classes = { "badge", "vs-ts", str(kwargs["class"]) or "text-bg-light" }
-  return pandoc.Link(label, "https://youtu.be/" .. id .. "?t=" .. secs, "", pandoc.Attr("", classes))
+  local attrs = explicit and {} or { ["vs-fallback"] = fallback, ["vs-time"] = raw }
+  local classes = quarto.doc.is_format("html") and { "badge", "vs-ts", str(kwargs["class"]) or "text-bg-light" } or {}
+  return pandoc.Link(label, "https://youtu.be/" .. id .. "?t=" .. secs, "", pandoc.Attr("", classes, attrs))
 end
 
 return {
