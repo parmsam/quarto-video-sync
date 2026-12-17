@@ -1,0 +1,180 @@
+/* video-sync: sticky left-gutter YouTube player for Quarto. */
+#video-sync {
+  position: fixed;
+  z-index: 10;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+#video-sync .vs-label {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.7rem;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 0.25rem;
+}
+#video-sync .vs-title {
+  margin-bottom: 0.6rem;
+}
+#video-sync .vs-title a {
+  font-weight: 600;
+  text-decoration: none;
+}
+#video-sync .vs-speaker {
+  opacity: 0.75;
+  margin-top: 0.15rem;
+}
+#video-sync .vs-media {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(127, 140, 160, 0.3);
+  box-shadow: 0 4px 18px rgba(15, 30, 50, 0.12);
+  background: #000;
+}
+#video-sync .vs-thumb {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#video-sync .vs-play {
+  width: 3rem;
+  height: 2.1rem;
+  border-radius: 0.5rem;
+  background: rgba(220, 38, 38, 0.92);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+#video-sync .vs-thumb:hover .vs-play {
+  background: #dc2626;
+}
+#video-sync .vs-switch {
+  margin-top: 0.6rem;
+  width: 100%;
+  text-align: left;
+  font-size: 0.78rem;
+  white-space: normal;
+}
+
+#video-sync .vs-head {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+#video-sync .vs-head .vs-label {
+  margin: 0 auto 0 0;
+}
+#video-sync .vs-btn {
+  border: 1px solid rgba(127, 140, 160, 0.35);
+  background: transparent;
+  color: inherit;
+  border-radius: 4px;
+  line-height: 1;
+  padding: 0.2rem 0.4rem;
+  font-size: 0.8rem;
+  opacity: 0.75;
+}
+#video-sync .vs-btn:hover {
+  opacity: 1;
+  background: rgba(127, 140, 160, 0.15);
+}
+#video-sync .vs-resize {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -14px;
+  width: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+  border-radius: 6px;
+}
+#video-sync .vs-resize::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  width: 4px;
+  height: 44px;
+  transform: translateY(-50%);
+  border-radius: 2px;
+  background: rgba(127, 140, 160, 0.45);
+  transition: background 0.15s;
+}
+#video-sync .vs-resize:hover::after, #video-sync .vs-resize:focus-visible::after, #video-sync.vs-dragging .vs-resize::after {
+  background: var(--bs-primary);
+}
+#video-sync.vs-dragging {
+  user-select: none;
+}
+#video-sync.vs-dragging iframe {
+  pointer-events: none;
+}
+
+#video-sync-show {
+  position: fixed;
+  left: 16px;
+  z-index: 10;
+  font-size: 0.78rem;
+}
+
+#video-sync .vs-chapter {
+  font-size: 0.78rem;
+  opacity: 0.8;
+  margin: -0.3rem 0 0.6rem;
+}
+
+#video-sync .vs-chapter a {
+  text-decoration: none;
+}
+
+#video-sync .vs-follow.vs-on {
+  opacity: 1;
+  background: var(--bs-primary);
+  border-color: var(--bs-primary);
+  color: #fff;
+}
+
+section.vs-active > h2, section.vs-active > h3 {
+  box-shadow: inset 3px 0 0 var(--bs-primary);
+  padding-left: 0.6rem;
+  transition: box-shadow 0.2s, padding 0.2s;
+}
+
+#video-sync.vs-float {
+  top: auto;
+  bottom: 16px;
+  left: 16px;
+  padding: 0.6rem 0.7rem 0.7rem;
+  background: var(--bs-body-bg);
+  border: 1px solid rgba(127, 140, 160, 0.35);
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(15, 30, 50, 0.22);
+}
+#video-sync.vs-float .vs-speaker, #video-sync.vs-float .vs-resize {
+  display: none;
+}
+#video-sync.vs-float .vs-title {
+  margin-bottom: 0.3rem;
+}
+
+#video-sync-show.vs-float {
+  top: auto;
+  bottom: 16px;
+}
+
+/* {{< timestamp >}} badges */
+a.badge.vs-ts { font-weight: 500; letter-spacing: .01em; padding: .4em .7em; text-decoration: none; }
+a.badge.vs-ts:hover { filter: brightness(1.1); }
+h1 a.badge.vs-ts, h2 a.badge.vs-ts, h3 a.badge.vs-ts, h4 a.badge.vs-ts {
+  font-size: .7rem; vertical-align: middle; margin-left: .35rem;
+}
