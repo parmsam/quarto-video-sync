@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://parmsam.github.io/quarto-video-sync/multi.html</loc>
-    <lastmod>2026-12-17T17:17:35.350Z</lastmod>
+    <loc>https://parmsam.github.io/quarto-video-sync/files.html</loc>
+    <lastmod>2026-12-17T17:32:57.644Z</lastmod>
   </url>
   <url>
     <loc>https://parmsam.github.io/quarto-video-sync/index.html</loc>
-    <lastmod>2026-12-17T17:21:38.320Z</lastmod>
+    <lastmod>2026-12-17T17:36:42.460Z</lastmod>
+  </url>
+  <url>
+    <loc>https://parmsam.github.io/quarto-video-sync/multi.html</loc>
+    <lastmod>2026-12-17T17:17:35.350Z</lastmod>
   </url>
 </urlset>

@@ -42,8 +42,24 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  background-color: #000;
+}
+/* A frame from a video file with no poster, behind the play button. */
+#video-sync .vs-thumb-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+#video-sync .vs-file {
+  background: #000;
+  object-fit: contain;
 }
 #video-sync .vs-play {
+  position: relative;
   width: 3rem;
   height: 2.1rem;
   border-radius: 0.5rem;
@@ -116,7 +132,8 @@
 #video-sync.vs-dragging {
   user-select: none;
 }
-#video-sync.vs-dragging iframe {
+#video-sync.vs-dragging iframe,
+#video-sync.vs-dragging video {
   pointer-events: none;
 }
 

@@ -82,7 +82,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-61f6a10f06d6e3ecdf84cbe6b4ed2e7a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-158031087360bce0ff56dc785ce39e06.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/video-sync-0.2.0/video-sync.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/video-sync-0.3.0/video-sync.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -301,6 +301,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="./multi.html"> 
 <span class="menu-text">Several videos</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./files.html"> 
+<span class="menu-text">Video files</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -341,6 +345,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#filter" id="toc-filter" class="nav-link" data-scroll-target="#filter">Add the filter</a></li>
   <li><a href="#write" id="toc-write" class="nav-link" data-scroll-target="#write">Write the notes</a></li>
   <li><a href="#multi" id="toc-multi" class="nav-link" data-scroll-target="#multi">Several videos on one page</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">Video files</a></li>
   <li><a href="#options" id="toc-options" class="nav-link" data-scroll-target="#options">Options</a></li>
   <li><a href="#notes" id="toc-notes" class="nav-link" data-scroll-target="#notes">Notes</a></li>
   </ul></li>
@@ -354,7 +359,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Video Sync for Quarto</h1>
-<p class="subtitle lead">A sticky YouTube player that follows your notes</p>
+<p class="subtitle lead">A sticky video player that follows your notes</p>
 </div>
 
 
@@ -371,7 +376,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>video-sync</code> is a <a href="https://quarto.org">Quarto</a> extension for writing notes on a YouTube video.</p>
+<p><code>video-sync</code> is a <a href="https://quarto.org">Quarto</a> extension for writing notes on a video: a YouTube video, or a video file such as an <code>.mp4</code> or <code>.webm</code>.</p>
 <ul>
 <li><strong>Sticky player:</strong> the video stays in a player in the left margin while you scroll.</li>
 <li><strong>Timestamp badges:</strong> clicking a <code>▶ mm:ss</code> badge plays from that moment in the sidebar, without leaving the page.</li>
@@ -481,16 +486,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>A timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl>
-<dt><code>{{&lt; video-sync &lt;id-or-url&gt; &gt;}}</code></dt>
+<dt><code>{{&lt; video-sync &lt;id-or-url-or-file&gt; &gt;}}</code></dt>
 <dd>
-Outputs a lazy <code>youtube-nocookie.com</code> embed in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: <code>title="…"</code>, <code>collapse=false</code> (the bare 16:9 player), and <code>start=&lt;seconds&gt;</code>.
+Outputs the video in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a YouTube id or URL (a lazy <code>youtube-nocookie.com</code> embed), or a video file (a <code>&lt;video&gt;</code>). Options: <code>title="…"</code>, <code>collapse=false</code> (the bare 16:9 player), <code>start=&lt;seconds&gt;</code>, and <code>poster=&lt;image&gt;</code> for files.
 </dd>
 <dt><code>{{&lt; timestamp &lt;time&gt; &gt;}}</code></dt>
 <dd>
-Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;</code>. The time can be <code>m:ss</code>, <code>h:mm:ss</code> or plain seconds. The id comes from <code>id=…</code>, else the nearest <code>video-sync</code> embed above it, else <code>video-sync: id:</code> in the front matter. Change the colour with <code>class=text-bg-primary</code>.
+Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;</code>, or to <code>&lt;file&gt;#t=&lt;seconds&gt;</code> for a video file. The time can be <code>m:ss</code>, <code>h:mm:ss</code> or plain seconds. The video comes from <code>id=…</code> (an id or a file), else the nearest video above it, else <code>video-sync: id:</code> in the front matter. Change the colour with <code>class=text-bg-primary</code>.
 </dd>
 </dl>
-<p>The shortcodes are optional. The player also finds hand-written <code>youtube-nocookie.com/embed/</code> iframes and Quarto’s built-in <code>{{&lt; video &gt;}}</code> embeds. Any <code>https://youtu.be/&lt;id&gt;?t=N</code> link in a heading counts as a Follow mark.</p>
+<p>The shortcodes are optional. The player also finds hand-written <code>youtube-nocookie.com/embed/</code> iframes, <code>&lt;video&gt;</code> tags, and Quarto’s built-in <code>{{&lt; video &gt;}}</code> embeds. Any <code>https://youtu.be/&lt;id&gt;?t=N</code> or <code>&lt;file&gt;#t=N</code> link in a heading counts as a Follow mark.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -509,22 +514,30 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 <h2 class="anchored" data-anchor-id="multi">Several videos on one page</h2>
 <p>If each <code>##</code> section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers <strong>▶ Switch to:</strong> for the talk you’ve scrolled to. Talks can also be <code>#</code> sections, and the <code>###</code> heading you’re reading shows under the talk title. See the <a href="./multi.html">several-videos demo</a>.</p>
 </section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">Video files</h2>
+<p>Give <code>{{&lt; video-sync &gt;}}</code> a file instead of a YouTube id: a relative path or a full URL ending in <code>.mp4</code>, <code>.webm</code>, <code>.ogv</code>, <code>.mov</code> or <code>.m4v</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>{{&lt; video-sync media/lecture.mp4 poster=media/lecture.jpg &gt;}}</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Results {{&lt; timestamp 12:30 &gt;}} {#results}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The file plays in the browser’s own player. Badges link to <code>media/lecture.mp4#t=750</code>, which still opens at the right time without the extension. A local file is copied to the site’s output with the page. Unlike YouTube, files also play on pages opened from disk, including Follow mode. Files and YouTube videos can share a page. See the <a href="./files.html">video files demo</a>.</p>
+</section>
 <section id="options" class="level2">
 <h2 class="anchored" data-anchor-id="options">Options</h2>
 <p>All options are optional, set under <code>video-sync:</code> in the front matter or in <code>_quarto.yml</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">video-sync</span><span class="kw">:</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">follow</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">      # Follow on by default (a reader's own choice is remembered)</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">960</span><span class="co">    # widest the player can be dragged, in px</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">220</span><span class="co">    # narrowest docked player; below this it floats in the corner</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-text</span><span class="kw">:</span><span class="at"> </span><span class="dv">560</span><span class="co">     # narrowest the text column may be squeezed to</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> JUjcoI1iOgU</span><span class="co">   # default video for {{&lt; timestamp &gt;}}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">video-sync</span><span class="kw">:</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">follow</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span><span class="co">      # Follow on by default (a reader's own choice is remembered)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">960</span><span class="co">    # widest the player can be dragged, in px</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">220</span><span class="co">    # narrowest docked player; below this it floats in the corner</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-text</span><span class="kw">:</span><span class="at"> </span><span class="dv">560</span><span class="co">     # narrowest the text column may be squeezed to</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> JUjcoI1iOgU</span><span class="co">   # default video for {{&lt; timestamp &gt;}} (an id or a file)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Set <code>video-sync: false</code> to turn it off for one page.</p>
 </section>
 <section id="notes" class="level2">
 <h2 class="anchored" data-anchor-id="notes">Notes</h2>
 <ul>
-<li><strong>Serve over http(s).</strong> YouTube refuses embeds on pages opened as <code>file://</code> (Error 153). On those pages, play opens YouTube in a new tab instead. Use <code>quarto preview</code> or any web server.</li>
-<li><strong>Follow mode</strong> reads the playback time through the embed’s <code>postMessage</code> API. The sidebar player turns on <code>enablejsapi=1</code> itself.</li>
+<li><strong>Serve YouTube pages over http(s).</strong> YouTube refuses embeds on pages opened as <code>file://</code> (Error 153). On those pages, play opens YouTube in a new tab instead. Use <code>quarto preview</code> or any web server. Video files don’t have this limit.</li>
+<li><strong>Follow mode</strong> reads the playback time through YouTube’s <code>postMessage</code> API (the sidebar player turns on <code>enablejsapi=1</code> itself), or straight from the <code>&lt;video&gt;</code> for a file.</li>
 <li>The player’s width, Follow state, and whether it’s hidden are saved in <code>localStorage</code>. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.</li>
 </ul>
 
@@ -951,5 +964,5 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 
 
 
-<script src="site_libs/quarto-contrib/video-sync-0.2.0/video-sync.js"></script>
+<script src="site_libs/quarto-contrib/video-sync-0.3.0/video-sync.js"></script>
 </body></html>

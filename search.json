@@ -1,38 +1,59 @@
 [
   {
-    "objectID": "multi.html",
-    "href": "multi.html",
-    "title": "Several videos on one page",
+    "objectID": "files.html",
+    "href": "files.html",
+    "title": "Video files",
     "section": "",
-    "text": "Each ## section below has its own {{&lt; video-sync &gt;}} embed. The sidebar player shows the talk you’re reading. If you start one talk and then scroll to another, the player keeps playing and offers a ▶ Switch to: button for the talk in view. The ### heading you’re reading shows under the talk title. Each {{&lt; timestamp &gt;}} uses the embed above it, so every badge plays its own talk.\nHeadings written as Title - Speaker show the speaker on a second line in the player.\nThe talks are from R/Pharma 2026."
+    "text": "Pass a video file to {{&lt; video-sync &gt;}} instead of a YouTube id. The file plays in the browser’s own player, so it works offline and from a page opened from disk. The clip on this page is a 90-second WebM made for this demo, with six chapters.\nEach badge links to media/demo-clip.webm#t=30, a standard media fragment. The sidebar player plays it in place. Without the extension, the link still opens the file at that time."
   },
   {
-    "objectID": "multi.html#genai",
-    "href": "multi.html#genai",
-    "title": "Several videos on one page",
-    "section": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher",
-    "text": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about using generative AI in clinical data workflows.\n\n\nBuild a structured system, not a prompt ▶ 4:15\nThe study agent sits at the centre of five components."
+    "objectID": "files.html#intro",
+    "href": "files.html#intro",
+    "title": "Video files",
+    "section": "Introduction ▶ 0:00",
+    "text": "Introduction ▶ 0:00\nFiles ending in .mp4, .webm, .ogv, .mov or .m4v count as video files. They can be relative paths or full URLs. Pass poster=image.jpg for a thumbnail. Without one, the player shows a frame from the file."
   },
   {
-    "objectID": "multi.html#cards",
-    "href": "multi.html#cards",
-    "title": "Several videos on one page",
-    "section": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll",
-    "text": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk goes from {cards} analysis results data to a hierarchical results object.\n\n\nDecoupling results from layouts ▶ 16:35\nThe benefits and trade-offs found in the proof of concept."
+    "objectID": "files.html#sticky",
+    "href": "files.html#sticky",
+    "title": "Video files",
+    "section": "The sticky player ▶ 0:15",
+    "text": "The sticky player ▶ 0:15\nThe player picks up any &lt;video&gt; on the page. That includes Quarto’s own {{&lt; video clip.mp4 &gt;}} shortcode and a &lt;video&gt; tag written by hand."
   },
   {
-    "objectID": "multi.html#sdtm",
-    "href": "multi.html#sdtm",
-    "title": "Several videos on one page",
-    "section": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani",
-    "text": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about building SDTM datasets from metadata.\n\n\nCore idea ▶ 3:02\nFour inputs feed build_sdtm() and its ten steps."
+    "objectID": "files.html#badges",
+    "href": "files.html#badges",
+    "title": "Video files",
+    "section": "Timestamp badges ▶ 0:30",
+    "text": "Timestamp badges ▶ 0:30\nClick a badge and the sidebar seeks to that time without reloading the file."
+  },
+  {
+    "objectID": "files.html#follow",
+    "href": "files.html#follow",
+    "title": "Video files",
+    "section": "Follow mode ▶ 0:45",
+    "text": "Follow mode ▶ 0:45\nTurn on ⇣ Follow and press play. The page scrolls to each chapter as the clip reaches it. For a file, Follow mode reads the time straight from the &lt;video&gt;, so it works even when the page is opened from disk."
+  },
+  {
+    "objectID": "files.html#several",
+    "href": "files.html#several",
+    "title": "Video files",
+    "section": "Several videos ▶ 1:00",
+    "text": "Several videos ▶ 1:00\nFiles and YouTube videos can share a page, one per ## section, as on the several-videos demo. ▶ Switch to: works the same for both."
+  },
+  {
+    "objectID": "files.html#wrap-up",
+    "href": "files.html#wrap-up",
+    "title": "Video files",
+    "section": "Wrap-up ▶ 1:15",
+    "text": "Wrap-up ▶ 1:15\nThe last badge on the page. Each {{&lt; timestamp &gt;}} uses the nearest video above it."
   },
   {
     "objectID": "index.html",
     "href": "index.html",
     "title": "Video Sync for Quarto",
     "section": "",
-    "text": "video-sync is a Quarto extension for writing notes on a YouTube video.\nSource and issues: https://github.com/parmsam/quarto-video-sync"
+    "text": "video-sync is a Quarto extension for writing notes on a video: a YouTube video, or a video file such as an .mp4 or .webm.\nSource and issues: https://github.com/parmsam/quarto-video-sync"
   },
   {
     "objectID": "index.html#what-is-pe",
@@ -102,7 +123,7 @@
     "href": "index.html#write",
     "title": "Video Sync for Quarto",
     "section": "Write the notes",
-    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url&gt; &gt;}}\n\nOutputs a lazy youtube-nocookie.com embed in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a video id or any YouTube URL. Options: title=\"…\", collapse=false (the bare 16:9 player), and start=&lt;seconds&gt;.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;. The time can be m:ss, h:mm:ss or plain seconds. The id comes from id=…, else the nearest video-sync embed above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
+    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url-or-file&gt; &gt;}}\n\nOutputs the video in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a YouTube id or URL (a lazy youtube-nocookie.com embed), or a video file (a &lt;video&gt;). Options: title=\"…\", collapse=false (the bare 16:9 player), start=&lt;seconds&gt;, and poster=&lt;image&gt; for files.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;, or to &lt;file&gt;#t=&lt;seconds&gt; for a video file. The time can be m:ss, h:mm:ss or plain seconds. The video comes from id=… (an id or a file), else the nearest video above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes, &lt;video&gt; tags, and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N or &lt;file&gt;#t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
   },
   {
     "objectID": "index.html#multi",
@@ -112,17 +133,52 @@
     "text": "Several videos on one page\nIf each ## section has its own embed, as in a conference-notes page with one section per talk, the player follows the section in view. Then, while one talk is playing, it offers ▶ Switch to: for the talk you’ve scrolled to. Talks can also be # sections, and the ### heading you’re reading shows under the talk title. See the several-videos demo."
   },
   {
+    "objectID": "index.html#files",
+    "href": "index.html#files",
+    "title": "Video Sync for Quarto",
+    "section": "Video files",
+    "text": "Video files\nGive {{&lt; video-sync &gt;}} a file instead of a YouTube id: a relative path or a full URL ending in .mp4, .webm, .ogv, .mov or .m4v.\n{{&lt; video-sync media/lecture.mp4 poster=media/lecture.jpg &gt;}}\n\n## Results {{&lt; timestamp 12:30 &gt;}} {#results}\nThe file plays in the browser’s own player. Badges link to media/lecture.mp4#t=750, which still opens at the right time without the extension. A local file is copied to the site’s output with the page. Unlike YouTube, files also play on pages opened from disk, including Follow mode. Files and YouTube videos can share a page. See the video files demo."
+  },
+  {
     "objectID": "index.html#options",
     "href": "index.html#options",
     "title": "Video Sync for Quarto",
     "section": "Options",
-    "text": "Options\nAll options are optional, set under video-sync: in the front matter or in _quarto.yml:\nvideo-sync:\n  follow: true      # Follow on by default (a reader's own choice is remembered)\n  max-width: 960    # widest the player can be dragged, in px\n  min-width: 220    # narrowest docked player; below this it floats in the corner\n  min-text: 560     # narrowest the text column may be squeezed to\n  id: JUjcoI1iOgU   # default video for {{&lt; timestamp &gt;}}\nSet video-sync: false to turn it off for one page."
+    "text": "Options\nAll options are optional, set under video-sync: in the front matter or in _quarto.yml:\nvideo-sync:\n  follow: true      # Follow on by default (a reader's own choice is remembered)\n  max-width: 960    # widest the player can be dragged, in px\n  min-width: 220    # narrowest docked player; below this it floats in the corner\n  min-text: 560     # narrowest the text column may be squeezed to\n  id: JUjcoI1iOgU   # default video for {{&lt; timestamp &gt;}} (an id or a file)\nSet video-sync: false to turn it off for one page."
   },
   {
     "objectID": "index.html#notes",
     "href": "index.html#notes",
     "title": "Video Sync for Quarto",
     "section": "Notes",
-    "text": "Notes\n\nServe over http(s). YouTube refuses embeds on pages opened as file:// (Error 153). On those pages, play opens YouTube in a new tab instead. Use quarto preview or any web server.\nFollow mode reads the playback time through the embed’s postMessage API. The sidebar player turns on enablejsapi=1 itself.\nThe player’s width, Follow state, and whether it’s hidden are saved in localStorage. The styles use Bootstrap variables, so the player follows the site theme, including dark mode."
+    "text": "Notes\n\nServe YouTube pages over http(s). YouTube refuses embeds on pages opened as file:// (Error 153). On those pages, play opens YouTube in a new tab instead. Use quarto preview or any web server. Video files don’t have this limit.\nFollow mode reads the playback time through YouTube’s postMessage API (the sidebar player turns on enablejsapi=1 itself), or straight from the &lt;video&gt; for a file.\nThe player’s width, Follow state, and whether it’s hidden are saved in localStorage. The styles use Bootstrap variables, so the player follows the site theme, including dark mode."
+  },
+  {
+    "objectID": "multi.html",
+    "href": "multi.html",
+    "title": "Several videos on one page",
+    "section": "",
+    "text": "Each ## section below has its own {{&lt; video-sync &gt;}} embed. The sidebar player shows the talk you’re reading. If you start one talk and then scroll to another, the player keeps playing and offers a ▶ Switch to: button for the talk in view. The ### heading you’re reading shows under the talk title. Each {{&lt; timestamp &gt;}} uses the embed above it, so every badge plays its own talk.\nHeadings written as Title - Speaker show the speaker on a second line in the player.\nThe talks are from R/Pharma 2026."
+  },
+  {
+    "objectID": "multi.html#genai",
+    "href": "multi.html#genai",
+    "title": "Several videos on one page",
+    "section": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher",
+    "text": "Exploring GenAI-Augmented Clinical Data Workflows - Stephanie Lussier & Brandon Sucher\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about using generative AI in clinical data workflows.\n\n\nBuild a structured system, not a prompt ▶ 4:15\nThe study agent sits at the centre of five components."
+  },
+  {
+    "objectID": "multi.html#cards",
+    "href": "multi.html#cards",
+    "title": "Several videos on one page",
+    "section": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll",
+    "text": "From cards to Hierarchical Results Objects - Chad Logan & Barbara Doll\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk goes from {cards} analysis results data to a hierarchical results object.\n\n\nDecoupling results from layouts ▶ 16:35\nThe benefits and trade-offs found in the proof of concept."
+  },
+  {
+    "objectID": "multi.html#sdtm",
+    "href": "multi.html#sdtm",
+    "title": "Several videos on one page",
+    "section": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani",
+    "text": "Turn your metadata into executable SDTM with sdtmbuilder - Chiara Cattani\n\n\n\n\n\n\nNote▶ Play recording here\n\n\n\n\n\n\n\n\n\n\nOpening ▶ 0:00\nThe talk is about building SDTM datasets from metadata.\n\n\nCore idea ▶ 3:02\nFour inputs feed build_sdtm() and its ten steps."
   }
 ]
