@@ -1,0 +1,333 @@
+// video-sync: a sticky left-gutter YouTube player for Quarto HTML pages.
+// It finds the page's youtube-nocookie embed(s), shows the section or chapter being read,
+// plays youtu.be/<id>?t=N links in place, and (Follow mode) scrolls the page with playback.
+(function () {
+function init() {
+  const main = document.querySelector("main.content");
+  const grid = document.getElementById("quarto-content");
+  if (!main || !grid || !main.querySelector('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]')) return;
+  const opts = Object.assign({ follow: false, maxWidth: 960, minWidth: 220, minText: 560 }, window.videoSyncOptions || {});
+
+  // A <div>, not <aside>: Quarto treats any <aside> as a margin element and
+  // collapses the "On this page" TOC when one overlaps it.
+  document.body.insertAdjacentHTML("beforeend", `
+<div id="video-sync" role="complementary" aria-label="Recording" hidden>
+  <div class="vs-head">
+    <div class="vs-label">Now reading</div>
+    <button type="button" class="vs-btn vs-follow" aria-pressed="false" hidden
+            title="Follow the video: scroll the page to the chapter that's playing">⇣ Follow</button>
+    <button type="button" class="vs-btn vs-hide" title="Hide player">×</button>
+  </div>
+  <div class="vs-title"></div>
+  <div class="vs-chapter" hidden></div>
+  <div class="vs-media ratio ratio-16x9"></div>
+  <button type="button" class="vs-switch btn btn-sm btn-outline-secondary" hidden></button>
+  <div class="vs-resize" role="separator" aria-orientation="vertical" aria-label="Resize player" tabindex="0"
+       title="Drag to resize · double-click to reset"></div>
+</div>
+<button type="button" id="video-sync-show" class="btn btn-sm btn-secondary" title="Show player" hidden>▶ Player</button>`);
+  const box = document.getElementById("video-sync");
+
+  // One entry per talk section that embeds a recording.
+  const talks = [...main.querySelectorAll("section.level2[id]")].flatMap((sec) => {
+    const frame = sec.querySelector('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]');
+    const h2 = sec.querySelector(":scope > h2");
+    if (!frame || !h2) return [];
+    const id = frame.src.split("/embed/")[1].split(/[?#]/)[0];
+    const text = [...h2.childNodes].filter((n) => !(n.classList && n.classList.contains("anchorjs-link")))
+      .map((n) => n.textContent).join("").trim();
+    const cut = text.lastIndexOf(" - ");
+    return [{ sec, id, title: cut > 0 ? text.slice(0, cut) : text, speaker: cut > 0 ? text.slice(cut + 3) : "" }];
+  });
+  // Single-video page: the one embed sits above the first section, so use the page title.
+  if (!talks.length) {
+    const frame = main.querySelector('iframe[src*="youtube-nocookie.com/embed/"], iframe[src*="youtube.com/embed/"]');
+    if (!frame) return;
+    const id = frame.src.split("/embed/")[1].split(/[?#]/)[0];
+    const h1 = document.querySelector("#title-block-header h1.title, main h1.title");
+    const sub = document.querySelector("#title-block-header .subtitle");
+    const head = document.getElementById("title-block-header") || main;
+    if (!head.id) head.id = "vs-top";
+    talks.push({ sec: head, id, title: h1 ? h1.textContent.trim() : document.title,
+                 speaker: sub ? sub.textContent.trim() : "" });
+  }
+  const single = talks.length === 1;
+  // Chapters: the h2/h3 headings in reading order (single-video pages only).
+  const chapters = single ? [...main.querySelectorAll("section.level2[id], section.level3[id]")]
+    .map((sec) => {
+      const h = sec.querySelector(":scope > h2, :scope > h3");
+      if (!h) return null;
+      const text = [...h.childNodes].filter((n) => !(n.classList && (n.classList.contains("anchorjs-link") || n.classList.contains("badge"))))
+        .map((n) => n.textContent).join("").trim();
+      return { sec, text };
+    }).filter(Boolean) : [];
+  const chapterEl = box.querySelector(".vs-chapter");
+  let chapter = null;
+
+  const titleEl = box.querySelector(".vs-title");
+  const media = box.querySelector(".vs-media");
+  const switchBtn = box.querySelector(".vs-switch");
+  const handle = box.querySelector(".vs-resize");
+  const showBtn = document.getElementById("video-sync-show");
+  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; };
+
+  const MIN_W = opts.minWidth;      // narrowest player
+  const MAX_W = opts.maxWidth;      // widest player
+  const MIN_TEXT = opts.minText;   // narrowest the notes column may get
+  let wanted = parseFloat(store("vs-width")) || 0;   // 0 = fit the gutter
+  let closed = store("vs-closed") === "1";
+  let current = null;     // talk in view
+  let playing = null;     // talk whose iframe is loaded
+
+  function showThumb(t) {
+    playing = null;
+    media.innerHTML = "";
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "vs-thumb";
+    b.setAttribute("aria-label", "Play recording: " + t.title);
+    b.style.backgroundImage = `url(https://i.ytimg.com/vi/${t.id}/mqdefault.jpg)`;
+    b.innerHTML = '<span class="vs-play">▶</span>';
+    b.addEventListener("click", () => play(t));
+    media.appendChild(b);
+  }
+
+  // YouTube refuses embeds without a referrer (Error 153), which is what a page opened
+  // from disk (file://) sends. There, open the video on YouTube instead.
+  const canEmbed = location.protocol === "http:" || location.protocol === "https:";
+
+  function play(t, start) {
+    if (!canEmbed) {
+      window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
+      return;
+    }
+    playing = t;
+    const s = start ? `&start=${start}` : "";
+    const api = `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+    media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1${s}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    const f = media.querySelector("iframe");
+    f.addEventListener("load", () => listen(f));
+    lastTarget = null;
+    render();
+  }
+
+  function render() {
+    const t = current;
+    const shown = playing || t;
+    titleEl.innerHTML = "";
+    const a = document.createElement("a");
+    a.href = "#" + shown.sec.id;
+    a.textContent = shown.title;
+    titleEl.appendChild(a);
+    if (shown.speaker) {
+      const s = document.createElement("div");
+      s.className = "vs-speaker";
+      s.textContent = shown.speaker;
+      titleEl.appendChild(s);
+    }
+    box.querySelector(".vs-label").textContent = playing ? "Now playing" : "Now reading";
+    chapterEl.innerHTML = "";
+    chapterEl.hidden = !chapter;
+    if (chapter) {
+      const c = document.createElement("a");
+      c.href = "#" + chapter.sec.id;
+      c.textContent = "§ " + chapter.text;
+      chapterEl.appendChild(c);
+    }
+    if (playing && playing !== t) {
+      switchBtn.textContent = "▶ Switch to: " + t.title;
+      switchBtn.hidden = false;
+    } else {
+      switchBtn.hidden = true;
+    }
+  }
+
+  switchBtn.addEventListener("click", () => current && play(current));
+  box.querySelector(".vs-hide").addEventListener("click", () => {
+    closed = true; store("vs-closed", "1");
+    if (playing) showThumb(current);   // stop playback when hiding
+    render(); layout();
+  });
+  showBtn.addEventListener("click", () => { closed = false; store("vs-closed", "0"); layout(); });
+
+  function update() {
+    const line = window.innerHeight * 0.3;
+    let t = talks[0];
+    for (const x of talks) if (x.sec.getBoundingClientRect().top <= line) t = x;
+    let c = null;
+    for (const x of chapters) if (x.sec.getBoundingClientRect().top <= line) c = x;
+    if (t === current && c === chapter) return;
+    const talkChanged = t !== current;
+    chapter = c;
+    current = t;
+    if (talkChanged && !playing) showThumb(t);
+    render();
+  }
+
+  // Place the player in the left gutter. A player wider than the gutter pads
+  // the page grid so the notes (and TOC) shift right rather than being covered.
+  function layout() {
+    const anchor = current && current.sec;   // keep the section being read in place
+    const before = anchor ? anchor.getBoundingClientRect().top : 0;
+
+    grid.style.paddingLeft = "";
+    const gutter = main.getBoundingClientRect().left;
+    const nav = document.querySelector("#quarto-header");
+    const top = ((nav ? nav.getBoundingClientRect().height : 56) + 24) + "px";
+    const fit = Math.min(340, gutter - 48);
+    const toc = document.getElementById("quarto-margin-sidebar");
+    const tocW = toc ? toc.getBoundingClientRect().width : 0;
+    // Room for a left-gutter player if we push the notes right (keeping MIN_TEXT for them)?
+    const room = window.innerWidth - tocW - MIN_TEXT - 96;
+    const docked = fit >= MIN_W || room >= MIN_W;
+    // Only phone-sized windows fall back to a floating mini-player in the bottom-left corner.
+    box.classList.toggle("vs-float", !docked);
+    showBtn.classList.toggle("vs-float", !docked);
+    box.hidden = closed;
+    showBtn.hidden = !closed;
+    showBtn.style.top = docked ? top : "";
+    if (!docked && !box.hidden) {
+      box.style.width = Math.round(Math.min(300, window.innerWidth - 32)) + "px";
+      box.style.top = "";
+      box.style.left = "";
+    } else if (!box.hidden) {
+      const most = Math.max(fit, Math.min(MAX_W, room));
+      const width = Math.round(Math.min(most, Math.max(MIN_W, wanted || Math.max(fit, MIN_W))));
+      box.style.width = width + "px";
+      box.style.top = top;
+      if (width > fit) {
+        // Grid margins are flexible, so padding doesn't move the notes
+        // one-for-one: measure and correct until they clear the player.
+        const target = 24 + width + 32;
+        let pad = 0;
+        for (let i = 0; i < 6; i++) {
+          const short = target - main.getBoundingClientRect().left;
+          if (short <= 1) break;
+          pad += short;
+          grid.style.paddingLeft = pad + "px";
+        }
+        box.style.left = "24px";
+      } else {
+        box.style.left = Math.max(16, gutter - width - 32) + "px";
+      }
+    }
+    if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - before);
+  }
+
+  // Drag the right edge (or focus it and use arrow keys) to resize; double-click resets.
+  let raf = 0;
+  const relayout = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; layout(); }); };
+  handle.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    handle.setPointerCapture(e.pointerId);
+    box.classList.add("vs-dragging");   // stop the iframe swallowing pointer events
+  });
+  handle.addEventListener("pointermove", (e) => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    wanted = e.clientX - box.getBoundingClientRect().left;
+    relayout();
+  });
+  const endDrag = (e) => {
+    if (!handle.hasPointerCapture(e.pointerId)) return;
+    handle.releasePointerCapture(e.pointerId);
+    box.classList.remove("vs-dragging");
+    wanted = box.getBoundingClientRect().width;
+    store("vs-width", wanted);
+  };
+  handle.addEventListener("pointerup", endDrag);
+  handle.addEventListener("pointercancel", endDrag);
+  handle.addEventListener("dblclick", () => { wanted = 0; store("vs-width", 0); layout(); });
+  handle.addEventListener("keydown", (e) => {
+    const step = e.key === "ArrowRight" ? 40 : e.key === "ArrowLeft" ? -40 : 0;
+    if (!step) return;
+    e.preventDefault();
+    wanted = box.getBoundingClientRect().width + step;
+    layout();
+    wanted = box.getBoundingClientRect().width;
+    store("vs-width", wanted);
+  });
+
+  // Follow mode: while the sidebar video plays, scroll the notes to the chapter whose
+  // heading badge (youtu.be/<id>?t=N) is the latest one at or before the playback time.
+  const marks = [...main.querySelectorAll("section.level2[id], section.level3[id]")].flatMap((sec) => {
+    const a = sec.querySelector(':scope > h2 a[href^="https://youtu.be/"], :scope > h3 a[href^="https://youtu.be/"]');
+    if (!a) return [];
+    const u = new URL(a.href);
+    return [{ sec, id: u.pathname.slice(1), t: parseInt(u.searchParams.get("t") || "0", 10) }];
+  });
+  const followBtn = box.querySelector(".vs-follow");
+  const savedFollow = store("vs-follow");
+  let follow = savedFollow === null ? !!opts.follow : savedFollow === "1";
+  let lastTarget = null;   // section follow mode last scrolled to
+  let userAt = 0;          // last manual scroll; follow waits a few seconds after it
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  followBtn.hidden = !marks.length || !canEmbed;
+  const setFollow = (on) => {
+    follow = on; store("vs-follow", on ? "1" : "0");
+    followBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    followBtn.classList.toggle("vs-on", on);
+    lastTarget = null;
+    if (!on) main.querySelectorAll(".vs-active").forEach((x) => x.classList.remove("vs-active"));
+  };
+  setFollow(follow);
+  followBtn.addEventListener("click", () => setFollow(!follow));
+  ["wheel", "touchmove"].forEach((ev) => window.addEventListener(ev, () => { userAt = Date.now(); }, { passive: true }));
+  window.addEventListener("keydown", (e) => {
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(e.key)) userAt = Date.now();
+  });
+
+  // Ask the embed to post its state (the same handshake the IFrame API uses).
+  function listen(f) {
+    const hello = () => f.contentWindow && f.contentWindow.postMessage(
+      JSON.stringify({ event: "listening", id: "vs", channel: "widget" }), "*");
+    hello();
+    setTimeout(hello, 1000);   // the player may not be ready on first load
+  }
+  window.addEventListener("message", (e) => {
+    if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
+    const f = media.querySelector("iframe");
+    if (!f || e.source !== f.contentWindow || !playing) return;
+    let d;
+    try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
+    const time = d && d.info && d.info.currentTime;
+    if (follow && typeof time === "number") track(time);
+  });
+
+  function track(time) {
+    let m = null;
+    for (const x of marks) if (x.id === playing.id && x.t <= time + 0.5 && (!m || x.t >= m.t)) m = x;
+    if (!m || m.sec === lastTarget) return;
+    if (Date.now() - userAt < 4000) return;   // don't fight the reader; retry on the next tick
+    if (lastTarget) lastTarget.classList.remove("vs-active");
+    lastTarget = m.sec;
+    m.sec.classList.add("vs-active");
+    const nav = document.querySelector("#quarto-header");
+    const y = m.sec.getBoundingClientRect().top + window.scrollY - (nav ? nav.getBoundingClientRect().height : 56) - 16;
+    window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+  }
+
+  // Timestamp links (youtu.be/<id>?t=N) play in the sidebar when it's visible.
+  main.addEventListener("click", (e) => {
+    if (box.hidden) return;
+    const a = e.target.closest('a[href^="https://youtu.be/"]');
+    if (!a) return;
+    const u = new URL(a.href);
+    const t = talks.find((x) => x.id === u.pathname.slice(1));
+    if (!t) return;
+    e.preventDefault();
+    play(t, parseInt(u.searchParams.get("t") || "0", 10));
+  });
+
+  let ticking = false;
+  window.addEventListener("scroll", () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { ticking = false; update(); });
+  }, { passive: true });
+  window.addEventListener("resize", relayout);
+  update();
+  layout();
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+else init();
+})();

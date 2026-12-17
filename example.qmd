@@ -1,0 +1,47 @@
+---
+title: "Video Sync example"
+subtitle: "Notes on Two Cents (PBS): The Secret Reason Everything Is Getting Worse"
+format:
+  html:
+    toc: true
+filters:
+  - video-sync
+video-sync:
+  follow: false
+---
+
+The `video-sync` shortcode adds the embed below. The sidebar player finds it and stays in the left
+margin as you scroll. Click a `▶` badge to play from that point in the sidebar, or turn on
+**⇣ Follow** to make the page scroll along with the video.
+
+{{< video-sync JUjcoI1iOgU >}}
+
+## What private equity is {{< timestamp 0:00 >}} {#what-is-pe}
+
+Wealthy investors owning stakes in companies that aren't on the stock market.
+
+## The leveraged buyout {{< timestamp 1:16 >}} {#lbo}
+
+Buy mostly with borrowed money, put the debt on the company, and pay yourself first.
+
+### The exit {{< timestamp 3:45 >}} {#exit}
+
+Resell in three to seven years.
+
+## Healthcare {{< timestamp 4:58 >}} {#healthcare}
+
+Hospitals, nursing homes and vet clinics.
+
+## History of capitalism {{< timestamp 341 >}} {#history}
+
+Family, managerial, finance, and shareholder-value capitalism.
+
+## Interest rates {{< timestamp 8:49 >}} {#rates}
+
+Investors in the funds have made about 6.4% a year since 2021.
+
+A timestamp works in running text too: the hosts sum up at {{< timestamp 9:25 >}}.
+
+## Without an explicit id {{< timestamp 9:50 >}}
+
+This heading has no `{#id}`, which shows what the generated anchor looks like.

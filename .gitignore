@@ -1,0 +1,5 @@
+*.html
+*_files/
+/.quarto/
+/.luarc.json
+.DS_Store
