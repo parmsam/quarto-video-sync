@@ -56,53 +56,39 @@
     "text": "video-sync is a Quarto extension for writing notes on a video: a YouTube video, or a video file such as an .mp4 or .webm.\nSource and issues: https://github.com/parmsam/quarto-video-sync"
   },
   {
-    "objectID": "index.html#what-is-pe",
-    "href": "index.html#what-is-pe",
+    "objectID": "index.html#unify",
+    "href": "index.html#unify",
     "title": "Video Sync for Quarto",
-    "section": "What private equity is ▶ 0:00",
-    "text": "What private equity is ▶ 0:00\nTechnically, private equity is wealthy investors owning stakes in companies that aren’t on the stock market. Critics use the term as shorthand for one strategy: the leveraged buyout."
+    "section": "Quarto unifies and extends R Markdown ▶ 1:48",
+    "text": "Quarto unifies and extends R Markdown ▶ 1:48\nQuarto is an open-source scientific and technical publishing system. It unifies R Markdown for people who already use it, so websites, books and slides all work the same way. It extends R Markdown to people who don’t use it yet. Any of several languages goes in, any of several formats comes out, and all of it runs through the same machinery."
   },
   {
-    "objectID": "index.html#lbo",
-    "href": "index.html#lbo",
+    "objectID": "index.html#share",
+    "href": "index.html#share",
     "title": "Video Sync for Quarto",
-    "section": "The leveraged buyout ▶ 1:16",
-    "text": "The leveraged buyout ▶ 1:16\nThe hosts walk a fictional noodle chain, Judy’s Noodles, through a buyout:\n\nBuy the business mostly with borrowed money, and borrow a little extra to pay the investors dividends right away.\nPut the debt on the company’s books, which leaves it with five times its old debt. The restaurant then pays the investors rent on its own building.\nCut costs: frozen food instead of the 10-hour broth, cheaper staff, prices up 15%, and kiosks instead of servers.\nMake the company borrow again to pay the investors a second round of dividends.\n\n\nThe exit ▶ 3:45\nThe plan is to resell in 3–7 years. If the business fails, the investors have already been paid in dividends, and they aren’t liable for the debt that’s left."
+    "section": "Share ▶ 3:55",
+    "text": "Share ▶ 3:55\nMine shares everything she makes under an open license and thinks web first, but academia still wants PDFs. Quarto takes over from the R Markdown family of packages. It builds on Pandoc and a decade of feedback, and adds:\n\ntabsets, code folding and syntax highlighting that work the same in every format\nmore accessible defaults\nguardrails for new learners: YAML completion and readable errors\nPython, Julia and Observable through the Jupyter engine\n\n\nFrom .Rmd to .qmd ▶ 10:54\nIf you rename an R Markdown file to .qmd, the Knit button becomes Render and the file still works. Next: format: replaces output:, chunk options move into #| comments, execute: echo: false hides code for the whole document, and a long fig-alt stays readable.\n\n\nSlides, a website, and publishing ▶ 13:48\nformat: revealjs turns the same document into slides. A _quarto.yml with a navbar turns two documents into a website. freeze: true stores the computed results, so the site renders without R, and quarto publish puts it on Quarto Pub in one command.\n\n\nHow it differs from R Markdown ▶ 18:57\nR Markdown is an R package. Quarto is a command-line tool, like Git. It runs the code through knitr or Jupyter, writes plain Markdown, and hands that to Pandoc."
   },
   {
-    "objectID": "index.html#boom",
-    "href": "index.html#boom",
+    "objectID": "index.html#collaborate",
+    "href": "index.html#collaborate",
     "title": "Video Sync for Quarto",
-    "section": "Boom years ▶ 4:15",
-    "text": "Boom years ▶ 4:15\nUS buyout deal value hit $397 billion in 2025. Blackstone’s 2007 purchase of Hilton was a big win, while Toys R Us, Red Lobster and Joann Fabrics went under."
+    "section": "Collaborate ▶ 22:37",
+    "text": "Collaborate ▶ 22:37\nJulia leads Openscapes, which mentors research teams in government, academia and nonprofits as they move toward open science, open-source tools and better teamwork.\n\nNASA Openscapes ▶ 25:34\nNASA’s Earth data is moving to the cloud. The mentors from its data centers write tutorials, mostly in Python and Jupyter. Quarto let Julia bring her R Markdown “superpower” to Python, and the team’s feedback shaped how freeze works with notebooks. People contribute from RStudio, JupyterLab, VS Code or GitHub’s editor.\n\n\nQuarto in Jupyter ▶ 31:30\nJulia runs quarto preview on a JupyterHub with no R installed. Mine’s frozen pages still render. She adds an .ipynb file to _quarto.yml, and #| options such as fig-cap and column: margin work in the notebook. quarto convert turns the notebook into a .qmd, which causes fewer merge conflicts in Git."
   },
   {
-    "objectID": "index.html#healthcare",
-    "href": "index.html#healthcare",
+    "objectID": "index.html#teach",
+    "href": "index.html#teach",
     "title": "Video Sync for Quarto",
-    "section": "Healthcare ▶ 4:58",
-    "text": "Healthcare ▶ 4:58\nPrivate-equity investment in healthcare has grown 20-fold. In the video’s figures, PE-owned nursing homes have higher death rates and more ER visits, and 90% of “financially stressed” healthcare companies are PE-owned."
+    "section": "Teach ▶ 36:18",
+    "text": "Teach ▶ 36:18\nR Markdown works on the first day of class. With Quarto, moving up from one document to a multi-document project is much smoother.\n\nA thesis from homework files ▶ 37:42\nHolland Stam measured how much space art history textbooks give artists of different genders and ethnicities, across their editions. Each thesis chapter was like a homework file, and one YAML file joined them. Figure captions in code chunks, and citations from the visual editor, made the work worth it. The data is now the arthistory package on CRAN.\n\n\nTeaching features ▶ 41:21\n\nQuarto comes bundled with the RStudio IDE, so there’s nothing to install.\ncode-link: true links functions to their documentation.\nWrite FALSE in the YAML and the error suggests false.\nIn reveal.js slides you get an outline, PDF export, a chalkboard, multiplex, code highlighted line by line, and output-location to move a plot onto the next slide.\n\n\n\nJournal articles ▶ 45:39\nquarto use template starts a paper in a journal’s style, such as JASA. If the paper is rejected, you switch styles without touching the source."
   },
   {
-    "objectID": "index.html#history",
-    "href": "index.html#history",
+    "objectID": "index.html#reimagine",
+    "href": "index.html#reimagine",
     "title": "Video Sync for Quarto",
-    "section": "A short history of capitalism ▶ 5:41",
-    "text": "A short history of capitalism ▶ 5:41\nThe hosts trace four stages:\n\nFamily capitalism and managerial capitalism, both of which assumed duties to many stakeholders.\nFinance capitalism and shareholder-value capitalism, from the late ’70s, which held that a business’s only duty is to its shareholders."
-  },
-  {
-    "objectID": "index.html#turbocharged",
-    "href": "index.html#turbocharged",
-    "title": "Video Sync for Quarto",
-    "section": "The “turbocharged mutation” ▶ 7:20",
-    "text": "The “turbocharged mutation” ▶ 7:20\nThe hosts call the leveraged buyout “a turbocharged mutation of shareholder value capitalism”. The investors pay themselves before they know whether the plan works, so the workers, customers and suppliers carry the risk."
-  },
-  {
-    "objectID": "index.html#rates",
-    "href": "index.html#rates",
-    "title": "Video Sync for Quarto",
-    "section": "Interest rates ▶ 8:49",
-    "text": "Interest rates ▶ 8:49\nBuyouts run on cheap debt. With rates high, firms hold 33,000+ unsold companies, and their investors have made about 6.4% since 2021. The hosts wrap up at ▶ 9:25. That badge is in running text rather than a heading, so it plays in the sidebar but isn’t a Follow mark."
+    "section": "Reimagine ▶ 49:34",
+    "text": "Reimagine ▶ 49:34\nJulia’s question: what if open science were part of the climate movement? Climate scientists, the open-source and R communities, and everyone else all have a part. That means slowing down to speed up, like a flywheel.\n\nLab manuals ▶ 55:05\nGavin Fay’s lab at UMass Dartmouth wrote its lab manual in Quarto. It spells out unwritten rules, gets newcomers contributing from day one, and invests in psychological safety ▶ 57:38. That badge is in running text rather than a heading, so it plays in the sidebar but isn’t a Follow mark. Openscapes and NOAA Fisheries took up the same idea.\n\n\nThe visual editor ▶ 59:58\nThe visual editor welcomes colleagues who are less sure about the tech. It offers toolbar formatting, keeps formatting from pasted text, and inserts images with a caption and alt text. It finds citations from Zotero with @, or from a DOI. The keynote ends at ▶ 1:04:33."
   },
   {
     "objectID": "index.html#install",
@@ -123,7 +109,7 @@
     "href": "index.html#write",
     "title": "Video Sync for Quarto",
     "section": "Write the notes",
-    "text": "Write the notes\n{{&lt; video-sync JUjcoI1iOgU &gt;}}\n\n## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}\n\n### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}\n\nA timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url-or-file&gt; &gt;}}\n\nOutputs the video in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a YouTube id or URL (a lazy youtube-nocookie.com embed), or a video file (a &lt;video&gt;). Options: title=\"…\", collapse=false (the bare 16:9 player), start=&lt;seconds&gt;, and poster=&lt;image&gt; for files.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;, or to &lt;file&gt;#t=&lt;seconds&gt; for a video file. The time can be m:ss, h:mm:ss or plain seconds. The video comes from id=… (an id or a file), else the nearest video above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes, &lt;video&gt; tags, and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N or &lt;file&gt;#t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
+    "text": "Write the notes\n{{&lt; video-sync p7Hxu4coDl8 &gt;}}\n\n## Share {{&lt; timestamp 3:55 &gt;}} {#share}\n\n### From .Rmd to .qmd {{&lt; timestamp 10:54 &gt;}} {#rename}\n\nA timestamp also works in running text: {{&lt; timestamp 1:04:33 &gt;}}.\n\n{{&lt; video-sync &lt;id-or-url-or-file&gt; &gt;}}\n\nOutputs the video in a collapsed “▶ Play recording here” callout, for the sidebar player to pick up. It takes a YouTube id or URL (a lazy youtube-nocookie.com embed), or a video file (a &lt;video&gt;). Options: title=\"…\", collapse=false (the bare 16:9 player), start=&lt;seconds&gt;, and poster=&lt;image&gt; for files.\n\n{{&lt; timestamp &lt;time&gt; &gt;}}\n\nOutputs a ▶ m:ss badge linking to https://youtu.be/&lt;id&gt;?t=&lt;seconds&gt;, or to &lt;file&gt;#t=&lt;seconds&gt; for a video file. The time can be m:ss, h:mm:ss or plain seconds. The video comes from id=… (an id or a file), else the nearest video above it, else video-sync: id: in the front matter. Change the colour with class=text-bg-primary.\n\n\nThe shortcodes are optional. The player also finds hand-written youtube-nocookie.com/embed/ iframes, &lt;video&gt; tags, and Quarto’s built-in {{&lt; video &gt;}} embeds. Any https://youtu.be/&lt;id&gt;?t=N or &lt;file&gt;#t=N link in a heading counts as a Follow mark.\n\n\n\n\n\n\nNoteGive badge headings an {#id}\n\n\n\nWithout one, Quarto would build the anchor from the shortcode’s placeholder text. The filter repairs those anchors from the heading text, but an explicit id stays stable when you rename a heading."
   },
   {
     "objectID": "index.html#multi",
@@ -144,7 +130,7 @@
     "href": "index.html#options",
     "title": "Video Sync for Quarto",
     "section": "Options",
-    "text": "Options\nAll options are optional, set under video-sync: in the front matter or in _quarto.yml:\nvideo-sync:\n  follow: true      # Follow on by default (a reader's own choice is remembered)\n  max-width: 960    # widest the player can be dragged, in px\n  min-width: 220    # narrowest docked player; below this it floats in the corner\n  min-text: 560     # narrowest the text column may be squeezed to\n  id: JUjcoI1iOgU   # default video for {{&lt; timestamp &gt;}} (an id or a file)\nSet video-sync: false to turn it off for one page."
+    "text": "Options\nAll options are optional, set under video-sync: in the front matter or in _quarto.yml:\nvideo-sync:\n  follow: true      # Follow on by default (a reader's own choice is remembered)\n  max-width: 960    # widest the player can be dragged, in px\n  min-width: 220    # narrowest docked player; below this it floats in the corner\n  min-text: 560     # narrowest the text column may be squeezed to\n  id: p7Hxu4coDl8   # default video for {{&lt; timestamp &gt;}} (an id or a file)\nSet video-sync: false to turn it off for one page."
   },
   {
     "objectID": "index.html#notes",

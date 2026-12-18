@@ -331,13 +331,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#live-demo" id="toc-live-demo" class="nav-link active" data-scroll-target="#live-demo">Live demo</a>
   <ul class="collapse">
-  <li><a href="#what-is-pe" id="toc-what-is-pe" class="nav-link" data-scroll-target="#what-is-pe">What private equity is ▶ 0:00</a></li>
-  <li><a href="#lbo" id="toc-lbo" class="nav-link" data-scroll-target="#lbo">The leveraged buyout ▶ 1:16</a></li>
-  <li><a href="#boom" id="toc-boom" class="nav-link" data-scroll-target="#boom">Boom years ▶ 4:15</a></li>
-  <li><a href="#healthcare" id="toc-healthcare" class="nav-link" data-scroll-target="#healthcare">Healthcare ▶ 4:58</a></li>
-  <li><a href="#history" id="toc-history" class="nav-link" data-scroll-target="#history">A short history of capitalism ▶ 5:41</a></li>
-  <li><a href="#turbocharged" id="toc-turbocharged" class="nav-link" data-scroll-target="#turbocharged">The “turbocharged mutation” ▶ 7:20</a></li>
-  <li><a href="#rates" id="toc-rates" class="nav-link" data-scroll-target="#rates">Interest rates ▶ 8:49</a></li>
+  <li><a href="#unify" id="toc-unify" class="nav-link" data-scroll-target="#unify">Quarto unifies and extends R Markdown ▶ 1:48</a></li>
+  <li><a href="#share" id="toc-share" class="nav-link" data-scroll-target="#share">Share ▶ 3:55</a></li>
+  <li><a href="#collaborate" id="toc-collaborate" class="nav-link" data-scroll-target="#collaborate">Collaborate ▶ 22:37</a></li>
+  <li><a href="#teach" id="toc-teach" class="nav-link" data-scroll-target="#teach">Teach ▶ 36:18</a></li>
+  <li><a href="#reimagine" id="toc-reimagine" class="nav-link" data-scroll-target="#reimagine">Reimagine ▶ 49:34</a></li>
   </ul></li>
   <li><a href="#usage" id="toc-usage" class="nav-link" data-scroll-target="#usage">Usage</a>
   <ul class="collapse">
@@ -403,7 +401,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="live-demo" class="level1">
 <h1>Live demo</h1>
-<p>These are short notes on <em>The Secret Reason Everything Is Getting Worse</em> by Two Cents (PBS Digital Studios), an 11-minute explainer on private-equity leveraged buyouts. The embed below comes from <code>{{&lt; video-sync JUjcoI1iOgU &gt;}}</code>. Each heading badge comes from <code>{{&lt; timestamp m:ss &gt;}}</code>.</p>
+<p>These are short notes on <em>Hello, Quarto: Share, Collaborate, Teach, Reimagine</em>, the opening keynote of rstudio::conf(2022) by Mine Çetinkaya-Rundel and Julia Stewart Lowndes. The embed below comes from <code>{{&lt; video-sync p7Hxu4coDl8 &gt;}}</code>. Each heading badge comes from <code>{{&lt; timestamp m:ss &gt;}}</code>, or <code>h:mm:ss</code> past the hour.</p>
 <div class="callout callout-style-simple callout-note no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -416,51 +414,80 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/JUjcoI1iOgU" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<div class="ratio ratio-16x9"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/p7Hxu4coDl8" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
 </div>
 </div>
 </div>
-<section id="what-is-pe" class="level2">
-<h2 class="anchored" data-anchor-id="what-is-pe">What private equity is <a href="https://youtu.be/JUjcoI1iOgU?t=0" class="badge vs-ts text-bg-light">▶ 0:00</a></h2>
-<p>Technically, private equity is wealthy investors owning stakes in companies that aren’t on the stock market. Critics use the term as shorthand for one strategy: the <strong>leveraged buyout</strong>.</p>
+<section id="unify" class="level2">
+<h2 class="anchored" data-anchor-id="unify">Quarto unifies and extends R Markdown <a href="https://youtu.be/p7Hxu4coDl8?t=108" class="badge vs-ts text-bg-light">▶ 1:48</a></h2>
+<p>Quarto is an open-source scientific and technical publishing system. It <strong>unifies</strong> R Markdown for people who already use it, so websites, books and slides all work the same way. It <strong>extends</strong> R Markdown to people who don’t use it yet. Any of several languages goes in, any of several formats comes out, and all of it runs through the same machinery.</p>
 </section>
-<section id="lbo" class="level2">
-<h2 class="anchored" data-anchor-id="lbo">The leveraged buyout <a href="https://youtu.be/JUjcoI1iOgU?t=76" class="badge vs-ts text-bg-light">▶ 1:16</a></h2>
-<p>The hosts walk a fictional noodle chain, <em>Judy’s Noodles</em>, through a buyout:</p>
-<ol type="1">
-<li>Buy the business mostly with <strong>borrowed</strong> money, and borrow a little extra to pay the investors dividends right away.</li>
-<li>Put the debt on the company’s books, which leaves it with <strong>five times</strong> its old debt. The restaurant then pays the investors rent on its own building.</li>
-<li>Cut costs: frozen food instead of the 10-hour broth, cheaper staff, prices up 15%, and kiosks instead of servers.</li>
-<li>Make the company borrow again to pay the investors a second round of dividends.</li>
-</ol>
-<section id="exit" class="level3">
-<h3 class="anchored" data-anchor-id="exit">The exit <a href="https://youtu.be/JUjcoI1iOgU?t=225" class="badge vs-ts text-bg-light">▶ 3:45</a></h3>
-<p>The plan is to resell in <strong>3–7 years</strong>. If the business fails, the investors have already been paid in dividends, and they aren’t liable for the debt that’s left.</p>
-</section>
-</section>
-<section id="boom" class="level2">
-<h2 class="anchored" data-anchor-id="boom">Boom years <a href="https://youtu.be/JUjcoI1iOgU?t=255" class="badge vs-ts text-bg-light">▶ 4:15</a></h2>
-<p>US buyout deal value hit <strong>$397 billion in 2025</strong>. Blackstone’s 2007 purchase of Hilton was a big win, while Toys R Us, Red Lobster and Joann Fabrics went under.</p>
-</section>
-<section id="healthcare" class="level2">
-<h2 class="anchored" data-anchor-id="healthcare">Healthcare <a href="https://youtu.be/JUjcoI1iOgU?t=298" class="badge vs-ts text-bg-light">▶ 4:58</a></h2>
-<p>Private-equity investment in healthcare has grown <strong>20-fold</strong>. In the video’s figures, PE-owned nursing homes have higher death rates and more ER visits, and <strong>90%</strong> of “financially stressed” healthcare companies are PE-owned.</p>
-</section>
-<section id="history" class="level2">
-<h2 class="anchored" data-anchor-id="history">A short history of capitalism <a href="https://youtu.be/JUjcoI1iOgU?t=341" class="badge vs-ts text-bg-light">▶ 5:41</a></h2>
-<p>The hosts trace four stages:</p>
+<section id="share" class="level2">
+<h2 class="anchored" data-anchor-id="share">Share <a href="https://youtu.be/p7Hxu4coDl8?t=235" class="badge vs-ts text-bg-light">▶ 3:55</a></h2>
+<p>Mine shares everything she makes under an open license and thinks web first, but academia still wants PDFs. Quarto takes over from the R Markdown family of packages. It builds on Pandoc and a decade of feedback, and adds:</p>
 <ul>
-<li><strong>Family capitalism</strong> and <strong>managerial capitalism</strong>, both of which assumed duties to many stakeholders.</li>
-<li><strong>Finance capitalism</strong> and <strong>shareholder-value capitalism</strong>, from the late ’70s, which held that a business’s only duty is to its shareholders.</li>
+<li>tabsets, code folding and syntax highlighting that work the same in every format</li>
+<li>more accessible defaults</li>
+<li>guardrails for new learners: YAML completion and readable errors</li>
+<li>Python, Julia and Observable through the Jupyter engine</li>
+</ul>
+<section id="rename" class="level3">
+<h3 class="anchored" data-anchor-id="rename">From <code>.Rmd</code> to <code>.qmd</code> <a href="https://youtu.be/p7Hxu4coDl8?t=654" class="badge vs-ts text-bg-light">▶ 10:54</a></h3>
+<p>If you rename an R Markdown file to <code>.qmd</code>, the <strong>Knit</strong> button becomes <strong>Render</strong> and the file still works. Next: <code>format:</code> replaces <code>output:</code>, chunk options move into <code>#|</code> comments, <code>execute: echo: false</code> hides code for the whole document, and a long <code>fig-alt</code> stays readable.</p>
+</section>
+<section id="slides-site" class="level3">
+<h3 class="anchored" data-anchor-id="slides-site">Slides, a website, and publishing <a href="https://youtu.be/p7Hxu4coDl8?t=828" class="badge vs-ts text-bg-light">▶ 13:48</a></h3>
+<p><code>format: revealjs</code> turns the same document into slides. A <code>_quarto.yml</code> with a navbar turns two documents into a website. <code>freeze: true</code> stores the computed results, so the site renders without R, and <code>quarto publish</code> puts it on Quarto Pub in one command.</p>
+</section>
+<section id="cli" class="level3">
+<h3 class="anchored" data-anchor-id="cli">How it differs from R Markdown <a href="https://youtu.be/p7Hxu4coDl8?t=1137" class="badge vs-ts text-bg-light">▶ 18:57</a></h3>
+<p>R Markdown is an R package. Quarto is a command-line tool, like Git. It runs the code through knitr or Jupyter, writes plain Markdown, and hands that to Pandoc.</p>
+</section>
+</section>
+<section id="collaborate" class="level2">
+<h2 class="anchored" data-anchor-id="collaborate">Collaborate <a href="https://youtu.be/p7Hxu4coDl8?t=1357" class="badge vs-ts text-bg-light">▶ 22:37</a></h2>
+<p>Julia leads Openscapes, which mentors research teams in government, academia and nonprofits as they move toward open science, open-source tools and better teamwork.</p>
+<section id="nasa" class="level3">
+<h3 class="anchored" data-anchor-id="nasa">NASA Openscapes <a href="https://youtu.be/p7Hxu4coDl8?t=1534" class="badge vs-ts text-bg-light">▶ 25:34</a></h3>
+<p>NASA’s Earth data is moving to the cloud. The mentors from its data centers write tutorials, mostly in Python and Jupyter. Quarto let Julia bring her R Markdown “superpower” to Python, and the team’s feedback shaped how <code>freeze</code> works with notebooks. People contribute from RStudio, JupyterLab, VS Code or GitHub’s editor.</p>
+</section>
+<section id="jupyter" class="level3">
+<h3 class="anchored" data-anchor-id="jupyter">Quarto in Jupyter <a href="https://youtu.be/p7Hxu4coDl8?t=1890" class="badge vs-ts text-bg-light">▶ 31:30</a></h3>
+<p>Julia runs <code>quarto preview</code> on a JupyterHub with no R installed. Mine’s frozen pages still render. She adds an <code>.ipynb</code> file to <code>_quarto.yml</code>, and <code>#|</code> options such as <code>fig-cap</code> and <code>column: margin</code> work in the notebook. <code>quarto convert</code> turns the notebook into a <code>.qmd</code>, which causes fewer merge conflicts in Git.</p>
+</section>
+</section>
+<section id="teach" class="level2">
+<h2 class="anchored" data-anchor-id="teach">Teach <a href="https://youtu.be/p7Hxu4coDl8?t=2178" class="badge vs-ts text-bg-light">▶ 36:18</a></h2>
+<p>R Markdown works on the first day of class. With Quarto, moving up from one document to a multi-document project is much smoother.</p>
+<section id="thesis" class="level3">
+<h3 class="anchored" data-anchor-id="thesis">A thesis from homework files <a href="https://youtu.be/p7Hxu4coDl8?t=2262" class="badge vs-ts text-bg-light">▶ 37:42</a></h3>
+<p>Holland Stam measured how much space art history textbooks give artists of different genders and ethnicities, across their editions. Each thesis chapter was like a homework file, and one YAML file joined them. Figure captions in code chunks, and citations from the visual editor, made the work worth it. The data is now the <code>arthistory</code> package on CRAN.</p>
+</section>
+<section id="teaching-features" class="level3">
+<h3 class="anchored" data-anchor-id="teaching-features">Teaching features <a href="https://youtu.be/p7Hxu4coDl8?t=2481" class="badge vs-ts text-bg-light">▶ 41:21</a></h3>
+<ul>
+<li>Quarto comes bundled with the RStudio IDE, so there’s nothing to install.</li>
+<li><code>code-link: true</code> links functions to their documentation.</li>
+<li>Write <code>FALSE</code> in the YAML and the error suggests <code>false</code>.</li>
+<li>In reveal.js slides you get an outline, PDF export, a chalkboard, multiplex, code highlighted line by line, and <code>output-location</code> to move a plot onto the next slide.</li>
 </ul>
 </section>
-<section id="turbocharged" class="level2">
-<h2 class="anchored" data-anchor-id="turbocharged">The “turbocharged mutation” <a href="https://youtu.be/JUjcoI1iOgU?t=440" class="badge vs-ts text-bg-light">▶ 7:20</a></h2>
-<p>The hosts call the leveraged buyout “a turbocharged mutation of shareholder value capitalism”. The investors pay themselves before they know whether the plan works, so the workers, customers and suppliers carry the risk.</p>
+<section id="journals" class="level3">
+<h3 class="anchored" data-anchor-id="journals">Journal articles <a href="https://youtu.be/p7Hxu4coDl8?t=2739" class="badge vs-ts text-bg-light">▶ 45:39</a></h3>
+<p><code>quarto use template</code> starts a paper in a journal’s style, such as JASA. If the paper is rejected, you switch styles without touching the source.</p>
 </section>
-<section id="rates" class="level2">
-<h2 class="anchored" data-anchor-id="rates">Interest rates <a href="https://youtu.be/JUjcoI1iOgU?t=529" class="badge vs-ts text-bg-light">▶ 8:49</a></h2>
-<p>Buyouts run on cheap debt. With rates high, firms hold <strong>33,000+</strong> unsold companies, and their investors have made about <strong>6.4%</strong> since 2021. The hosts wrap up at <a href="https://youtu.be/JUjcoI1iOgU?t=565" class="badge vs-ts text-bg-light">▶ 9:25</a>. That badge is in running text rather than a heading, so it plays in the sidebar but isn’t a Follow mark.</p>
+</section>
+<section id="reimagine" class="level2">
+<h2 class="anchored" data-anchor-id="reimagine">Reimagine <a href="https://youtu.be/p7Hxu4coDl8?t=2974" class="badge vs-ts text-bg-light">▶ 49:34</a></h2>
+<p>Julia’s question: what if open science were part of the climate movement? Climate scientists, the open-source and R communities, and everyone else all have a part. That means slowing down to speed up, like a flywheel.</p>
+<section id="lab-manual" class="level3">
+<h3 class="anchored" data-anchor-id="lab-manual">Lab manuals <a href="https://youtu.be/p7Hxu4coDl8?t=3305" class="badge vs-ts text-bg-light">▶ 55:05</a></h3>
+<p>Gavin Fay’s lab at UMass Dartmouth wrote its lab manual in Quarto. It spells out unwritten rules, gets newcomers contributing from day one, and invests in psychological safety <a href="https://youtu.be/p7Hxu4coDl8?t=3458" class="badge vs-ts text-bg-light">▶ 57:38</a>. That badge is in running text rather than a heading, so it plays in the sidebar but isn’t a Follow mark. Openscapes and NOAA Fisheries took up the same idea.</p>
+</section>
+<section id="visual-editor" class="level3">
+<h3 class="anchored" data-anchor-id="visual-editor">The visual editor <a href="https://youtu.be/p7Hxu4coDl8?t=3598" class="badge vs-ts text-bg-light">▶ 59:58</a></h3>
+<p>The visual editor welcomes colleagues who are less sure about the tech. It offers toolbar formatting, keeps formatting from pasted text, and inserts images with a caption and alt text. It finds citations from Zotero with <code>@</code>, or from a DOI. The keynote ends at <a href="https://youtu.be/p7Hxu4coDl8?t=3873" class="badge vs-ts text-bg-light">▶ 1:04:33</a>.</p>
+</section>
 </section>
 </section>
 <section id="usage" class="level1">
@@ -478,13 +505,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="write" class="level2">
 <h2 class="anchored" data-anchor-id="write">Write the notes</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>{{&lt; video-sync JUjcoI1iOgU &gt;}}</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>{{&lt; video-sync p7Hxu4coDl8 &gt;}}</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## The leveraged buyout {{&lt; timestamp 1:16 &gt;}} {#lbo}</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">## Share {{&lt; timestamp 3:55 &gt;}} {#share}</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### The exit {{&lt; timestamp 3:45 &gt;}} {#exit}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">### From .Rmd to .qmd {{&lt; timestamp 10:54 &gt;}} {#rename}</span></span>
 <span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>A timestamp also works in running text: {{&lt; timestamp 9:25 &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>A timestamp also works in running text: {{&lt; timestamp 1<span class="sc">:04:</span>33 &gt;}}.</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <dl>
 <dt><code>{{&lt; video-sync &lt;id-or-url-or-file&gt; &gt;}}</code></dt>
 <dd>
@@ -530,7 +557,7 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">max-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">960</span><span class="co">    # widest the player can be dragged, in px</span></span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-width</span><span class="kw">:</span><span class="at"> </span><span class="dv">220</span><span class="co">    # narrowest docked player; below this it floats in the corner</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">min-text</span><span class="kw">:</span><span class="at"> </span><span class="dv">560</span><span class="co">     # narrowest the text column may be squeezed to</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> JUjcoI1iOgU</span><span class="co">   # default video for {{&lt; timestamp &gt;}} (an id or a file)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">id</span><span class="kw">:</span><span class="at"> p7Hxu4coDl8</span><span class="co">   # default video for {{&lt; timestamp &gt;}} (an id or a file)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Set <code>video-sync: false</code> to turn it off for one page.</p>
 </section>
 <section id="notes" class="level2">
