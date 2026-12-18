@@ -31,49 +31,77 @@ The player is already in the left margin, or in the bottom-left corner on a phon
 
 # Live demo
 
-These are short notes on *The Secret Reason Everything Is Getting Worse* by Two Cents (PBS Digital Studios), an 11-minute explainer on private-equity leveraged buyouts. The embed below comes from `{{{< video-sync JUjcoI1iOgU >}}}`. Each heading badge comes from `{{{< timestamp m:ss >}}}`.
+These are short notes on *Hello, Quarto: Share, Collaborate, Teach, Reimagine*, the opening keynote of rstudio::conf(2022) by Mine Çetinkaya-Rundel and Julia Stewart Lowndes. The embed below comes from `{{{< video-sync p7Hxu4coDl8 >}}}`. Each heading badge comes from `{{{< timestamp m:ss >}}}`, or `h:mm:ss` past the hour.
 
-{{< video-sync JUjcoI1iOgU >}}
+{{< video-sync p7Hxu4coDl8 >}}
 
-## What private equity is {{< timestamp 0:00 >}} {#what-is-pe}
+## Quarto unifies and extends R Markdown {{< timestamp 1:48 >}} {#unify}
 
-Technically, private equity is wealthy investors owning stakes in companies that aren't on the stock market. Critics use the term as shorthand for one strategy: the **leveraged buyout**.
+Quarto is an open-source scientific and technical publishing system. It **unifies** R Markdown for people who already use it, so websites, books and slides all work the same way. It **extends** R Markdown to people who don't use it yet. Any of several languages goes in, any of several formats comes out, and all of it runs through the same machinery.
 
-## The leveraged buyout {{< timestamp 1:16 >}} {#lbo}
+## Share {{< timestamp 3:55 >}} {#share}
 
-The hosts walk a fictional noodle chain, *Judy's Noodles*, through a buyout:
+Mine shares everything she makes under an open license and thinks web first, but academia still wants PDFs. Quarto takes over from the R Markdown family of packages. It builds on Pandoc and a decade of feedback, and adds:
 
-1. Buy the business mostly with **borrowed** money, and borrow a little extra to pay the investors dividends right away.
-2. Put the debt on the company's books, which leaves it with **five times** its old debt. The restaurant then pays the investors rent on its own building.
-3. Cut costs: frozen food instead of the 10-hour broth, cheaper staff, prices up 15%, and kiosks instead of servers.
-4. Make the company borrow again to pay the investors a second round of dividends.
+- tabsets, code folding and syntax highlighting that work the same in every format
+- more accessible defaults
+- guardrails for new learners: YAML completion and readable errors
+- Python, Julia and Observable through the Jupyter engine
 
-### The exit {{< timestamp 3:45 >}} {#exit}
+### From `.Rmd` to `.qmd` {{< timestamp 10:54 >}} {#rename}
 
-The plan is to resell in **3–7 years**. If the business fails, the investors have already been paid in dividends, and they aren't liable for the debt that's left.
+If you rename an R Markdown file to `.qmd`, the **Knit** button becomes **Render** and the file still works. Next: `format:` replaces `output:`, chunk options move into `#|` comments, `execute: echo: false` hides code for the whole document, and a long `fig-alt` stays readable.
 
-## Boom years {{< timestamp 4:15 >}} {#boom}
+### Slides, a website, and publishing {{< timestamp 13:48 >}} {#slides-site}
 
-US buyout deal value hit **$397 billion in 2025**. Blackstone's 2007 purchase of Hilton was a big win, while Toys R Us, Red Lobster and Joann Fabrics went under.
+`format: revealjs` turns the same document into slides. A `_quarto.yml` with a navbar turns two documents into a website. `freeze: true` stores the computed results, so the site renders without R, and `quarto publish` puts it on Quarto Pub in one command.
 
-## Healthcare {{< timestamp 4:58 >}} {#healthcare}
+### How it differs from R Markdown {{< timestamp 18:57 >}} {#cli}
 
-Private-equity investment in healthcare has grown **20-fold**. In the video's figures, PE-owned nursing homes have higher death rates and more ER visits, and **90%** of "financially stressed" healthcare companies are PE-owned.
+R Markdown is an R package. Quarto is a command-line tool, like Git. It runs the code through knitr or Jupyter, writes plain Markdown, and hands that to Pandoc.
 
-## A short history of capitalism {{< timestamp 5:41 >}} {#history}
+## Collaborate {{< timestamp 22:37 >}} {#collaborate}
 
-The hosts trace four stages:
+Julia leads Openscapes, which mentors research teams in government, academia and nonprofits as they move toward open science, open-source tools and better teamwork.
 
-- **Family capitalism** and **managerial capitalism**, both of which assumed duties to many stakeholders.
-- **Finance capitalism** and **shareholder-value capitalism**, from the late '70s, which held that a business's only duty is to its shareholders.
+### NASA Openscapes {{< timestamp 25:34 >}} {#nasa}
 
-## The "turbocharged mutation" {{< timestamp 7:20 >}} {#turbocharged}
+NASA's Earth data is moving to the cloud. The mentors from its data centers write tutorials, mostly in Python and Jupyter. Quarto let Julia bring her R Markdown "superpower" to Python, and the team's feedback shaped how `freeze` works with notebooks. People contribute from RStudio, JupyterLab, VS Code or GitHub's editor.
 
-The hosts call the leveraged buyout "a turbocharged mutation of shareholder value capitalism". The investors pay themselves before they know whether the plan works, so the workers, customers and suppliers carry the risk.
+### Quarto in Jupyter {{< timestamp 31:30 >}} {#jupyter}
 
-## Interest rates {{< timestamp 8:49 >}} {#rates}
+Julia runs `quarto preview` on a JupyterHub with no R installed. Mine's frozen pages still render. She adds an `.ipynb` file to `_quarto.yml`, and `#|` options such as `fig-cap` and `column: margin` work in the notebook. `quarto convert` turns the notebook into a `.qmd`, which causes fewer merge conflicts in Git.
 
-Buyouts run on cheap debt. With rates high, firms hold **33,000+** unsold companies, and their investors have made about **6.4%** since 2021. The hosts wrap up at {{< timestamp 9:25 >}}. That badge is in running text rather than a heading, so it plays in the sidebar but isn't a Follow mark.
+## Teach {{< timestamp 36:18 >}} {#teach}
+
+R Markdown works on the first day of class. With Quarto, moving up from one document to a multi-document project is much smoother.
+
+### A thesis from homework files {{< timestamp 37:42 >}} {#thesis}
+
+Holland Stam measured how much space art history textbooks give artists of different genders and ethnicities, across their editions. Each thesis chapter was like a homework file, and one YAML file joined them. Figure captions in code chunks, and citations from the visual editor, made the work worth it. The data is now the `arthistory` package on CRAN.
+
+### Teaching features {{< timestamp 41:21 >}} {#teaching-features}
+
+- Quarto comes bundled with the RStudio IDE, so there's nothing to install.
+- `code-link: true` links functions to their documentation.
+- Write `FALSE` in the YAML and the error suggests `false`.
+- In reveal.js slides you get an outline, PDF export, a chalkboard, multiplex, code highlighted line by line, and `output-location` to move a plot onto the next slide.
+
+### Journal articles {{< timestamp 45:39 >}} {#journals}
+
+`quarto use template` starts a paper in a journal's style, such as JASA. If the paper is rejected, you switch styles without touching the source.
+
+## Reimagine {{< timestamp 49:34 >}} {#reimagine}
+
+Julia's question: what if open science were part of the climate movement? Climate scientists, the open-source and R communities, and everyone else all have a part. That means slowing down to speed up, like a flywheel.
+
+### Lab manuals {{< timestamp 55:05 >}} {#lab-manual}
+
+Gavin Fay's lab at UMass Dartmouth wrote its lab manual in Quarto. It spells out unwritten rules, gets newcomers contributing from day one, and invests in psychological safety {{< timestamp 57:38 >}}. That badge is in running text rather than a heading, so it plays in the sidebar but isn't a Follow mark. Openscapes and NOAA Fisheries took up the same idea.
+
+### The visual editor {{< timestamp 59:58 >}} {#visual-editor}
+
+The visual editor welcomes colleagues who are less sure about the tech. It offers toolbar formatting, keeps formatting from pasted text, and inserts images with a caption and alt text. It finds citations from Zotero with `@`, or from a DOI. The keynote ends at {{< timestamp 1:04:33 >}}.
 
 # Usage
 
@@ -97,13 +125,13 @@ filters:
 ## Write the notes {#write}
 
 ```markdown
-{{{< video-sync JUjcoI1iOgU >}}}
+{{{< video-sync p7Hxu4coDl8 >}}}
 
-## The leveraged buyout {{{< timestamp 1:16 >}}} {#lbo}
+## Share {{{< timestamp 3:55 >}}} {#share}
 
-### The exit {{{< timestamp 3:45 >}}} {#exit}
+### From .Rmd to .qmd {{{< timestamp 10:54 >}}} {#rename}
 
-A timestamp also works in running text: {{{< timestamp 9:25 >}}}.
+A timestamp also works in running text: {{{< timestamp 1:04:33 >}}}.
 ```
 
 `{{{< video-sync <id-or-url-or-file> >}}}`
@@ -145,7 +173,7 @@ video-sync:
   max-width: 960    # widest the player can be dragged, in px
   min-width: 220    # narrowest docked player; below this it floats in the corner
   min-text: 560     # narrowest the text column may be squeezed to
-  id: JUjcoI1iOgU   # default video for {{{< timestamp >}}} (an id or a file)
+  id: p7Hxu4coDl8   # default video for {{{< timestamp >}}} (an id or a file)
 ```
 
 Set `video-sync: false` to turn it off for one page.

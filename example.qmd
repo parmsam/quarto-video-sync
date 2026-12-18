@@ -1,6 +1,6 @@
 ---
 title: "Video Sync example"
-subtitle: "Notes on Two Cents (PBS): The Secret Reason Everything Is Getting Worse"
+subtitle: "Notes on Hello, Quarto: Share, Collaborate, Teach, Reimagine (rstudio::conf 2022)"
 format:
   html:
     toc: true
@@ -14,34 +14,34 @@ The `video-sync` shortcode adds the embed below. The sidebar player finds it and
 margin as you scroll. Click a `▶` badge to play from that point in the sidebar, or turn on
 **⇣ Follow** to make the page scroll along with the video.
 
-{{< video-sync JUjcoI1iOgU >}}
+{{< video-sync p7Hxu4coDl8 >}}
 
-## What private equity is {{< timestamp 0:00 >}} {#what-is-pe}
+## Quarto unifies and extends R Markdown {{< timestamp 1:48 >}} {#unify}
 
-Wealthy investors owning stakes in companies that aren't on the stock market.
+One publishing system: several languages in, several formats out.
 
-## The leveraged buyout {{< timestamp 1:16 >}} {#lbo}
+## Share {{< timestamp 3:55 >}} {#share}
 
-Buy mostly with borrowed money, put the debt on the company, and pay yourself first.
+Rename an `.Rmd` to `.qmd`, then change the YAML to get slides or a website.
 
-### The exit {{< timestamp 3:45 >}} {#exit}
+### Publishing {{< timestamp 18:18 >}} {#publish}
 
-Resell in three to seven years.
+`quarto publish` puts the site on Quarto Pub.
 
-## Healthcare {{< timestamp 4:58 >}} {#healthcare}
+## Collaborate {{< timestamp 22:37 >}} {#collaborate}
 
-Hospitals, nursing homes and vet clinics.
+NASA Openscapes, and Quarto in Jupyter notebooks.
 
-## History of capitalism {{< timestamp 341 >}} {#history}
+## Teach {{< timestamp 2178 >}} {#teach}
 
-Family, managerial, finance, and shareholder-value capitalism.
+From homework files to a thesis, and handy features for slides.
 
-## Interest rates {{< timestamp 8:49 >}} {#rates}
+## Reimagine {{< timestamp 0:49:34 >}} {#reimagine}
 
-Investors in the funds have made about 6.4% a year since 2021.
+Open science as part of the climate movement.
 
-A timestamp works in running text too: the hosts sum up at {{< timestamp 9:25 >}}.
+A timestamp works in running text too: the keynote ends at {{< timestamp 1:04:33 >}}.
 
-## Without an explicit id {{< timestamp 9:50 >}}
+## Without an explicit id {{< timestamp 59:58 >}}
 
 This heading has no `{#id}`, which shows what the generated anchor looks like.

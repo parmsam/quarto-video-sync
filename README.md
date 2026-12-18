@@ -37,13 +37,13 @@ filters:
 Then embed the video and mark the sections:
 
 ```markdown
-{{< video-sync JUjcoI1iOgU >}}
+{{< video-sync p7Hxu4coDl8 >}}
 
-## The leveraged buyout {{< timestamp 1:16 >}} {#lbo}
+## Share {{< timestamp 3:55 >}} {#share}
 
-### The exit {{< timestamp 3:45 >}} {#exit}
+### From .Rmd to .qmd {{< timestamp 10:54 >}} {#rename}
 
-A timestamp also works in running text: {{< timestamp 9:25 >}}.
+A timestamp also works in running text: {{< timestamp 1:04:33 >}}.
 ```
 
 ### Several videos on one page
@@ -121,7 +121,7 @@ video-sync:
   max-width: 960    # widest the player can be dragged, in px
   min-width: 220    # narrowest docked player; below this it floats in the corner
   min-text: 560     # narrowest the text column may be squeezed to
-  id: JUjcoI1iOgU   # default video for {{< timestamp >}} (a YouTube id or a file)
+  id: p7Hxu4coDl8   # default video for {{< timestamp >}} (a YouTube id or a file)
 ```
 
 Set `video-sync: false` to turn the extension off for one page.
