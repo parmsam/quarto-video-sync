@@ -6,6 +6,10 @@ A Quarto extension that keeps a video (YouTube, or a file such as `.mp4` or `.we
 
 *The [several-videos demo](https://parmsam.github.io/quarto-video-sync/multi.html): the first talk keeps playing while you read the second, and **▶ Switch to:** loads the talk in view.*
 
+<img src="example-pip.png" alt="The same page with Picture-in-Picture on. The Follow and PiP buttons are filled, the sidebar says 'Playing in the floating window', and the talk plays in a separate window over the bottom-right corner of the notes." width="100%"/>
+
+*With **⧉ PiP** on, the video floats in its own window and **⇣ Follow** keeps the notes in step.*
+
 Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ badge, then press **⇣ Follow** in the player.
 
 - **Sticky player:** the page's embed moves into the left margin. It shows the page title, subtitle and the section you're reading.
