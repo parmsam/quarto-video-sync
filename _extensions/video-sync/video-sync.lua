@@ -48,7 +48,7 @@ function Meta(meta)
 
   quarto.doc.add_html_dependency({
     name = "video-sync",
-    version = "0.3.1",
+    version = "0.4.1",   -- keep in step with _extension.yml: it names the asset folder, so browsers fetch new files
     scripts = { { path = "video-sync.js", afterBody = true } },
     stylesheets = { "video-sync.css" },
   })
