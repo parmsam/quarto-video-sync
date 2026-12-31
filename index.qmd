@@ -182,4 +182,6 @@ Set `video-sync: false` to turn it off for one page.
 
 - **Serve YouTube pages over http(s).** YouTube refuses embeds on pages opened as `file://` (Error 153). On those pages, play opens YouTube in a new tab instead. Use `quarto preview` or any web server. Video files don't have this limit.
 - **Follow mode** reads the playback time through YouTube's `postMessage` API (the sidebar player turns on `enablejsapi=1` itself), or straight from the `<video>` for a file.
+- **×** hides the player but keeps the video playing. The show button reads **♪ Playing** while it runs.
+- **⧉ PiP** floats a YouTube video and turns on Follow. Press it again to bring the video back. In desktop Chrome and Edge (on `https` or `localhost`) it opens a floating window, where you may need to press play once. On an iPhone it opens the fullscreen player, where you tap the Picture-in-Picture icon; there the button shows the mode, not whether the video is floating, which the page can't see. In other browsers, use the browser's own Picture-in-Picture.
 - The player's width, Follow state, and whether it's hidden are saved in `localStorage`. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.

@@ -32,6 +32,8 @@ function init() {
     <div class="vs-label">Now reading</div>
     <button type="button" class="vs-btn vs-follow" aria-pressed="false" hidden
             title="Follow the video: scroll the page to the chapter that's playing">⇣ Follow</button>
+    <button type="button" class="vs-btn vs-pip" aria-pressed="false" hidden
+            title="Open in the iPhone's fullscreen player, which has the Picture-in-Picture button">⧉ PiP</button>
     <button type="button" class="vs-btn vs-hide" title="Hide player">×</button>
   </div>
   <div class="vs-title"></div>
@@ -69,6 +71,7 @@ function init() {
     }
   }
   if (!talks.length) return;
+  document.body.classList.add("video-sync-page");   // scopes the phone-width fixes in the CSS
   // Order by position on the page (a page-level embed may sit below the title block's sections).
   talks.sort((a, b) => a.sec.compareDocumentPosition(b.sec) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
   // Chapters: the h2/h3 headings in reading order, each tied to the video whose section holds it.
@@ -96,6 +99,24 @@ function init() {
   let closed = store("vs-closed") === "1";
   let current = null;     // talk in view
   let playing = null;     // talk loaded in the sidebar player
+  let nowAt = 0;          // last playback time the YouTube embed reported, in seconds
+  let sounding = false;   // the loaded video is actually running, not paused or ended
+
+  // Hidden with a video loaded: say so on the button, so it's clear where the sound comes from.
+  function labelShowBtn() {
+    const on = !!playing && sounding;
+    showBtn.textContent = on ? "♪ Playing" : "▶ Player";
+    showBtn.title = on ? "Playing in the background: show player" : "Show player";
+  }
+  // Chrome doesn't count a click in the page as one in a new floating window, so it can block
+  // autoplay there until the reader presses play in it once.
+  const floatLabel = () => (sounding ? "Playing in the floating window" : "Press ▶ in the floating window");
+  const setSounding = (on) => {
+    sounding = on;
+    labelShowBtn();
+    const el = media.querySelector(".vs-floating");
+    if (el) el.textContent = floatLabel();
+  };
 
   function showThumb(t) {
     playing = null;
@@ -127,6 +148,7 @@ function init() {
 
   // A video file plays in a native <video>: seek it in place, or load it fresh.
   function playFile(t, start) {
+    closeFloat();
     let v = media.querySelector("video.vs-file");
     if (playing !== t || !v) {
       playing = t;
@@ -137,6 +159,10 @@ function init() {
       v.playsInline = true;
       if (t.poster) v.poster = t.poster;
       v.src = t.id;
+      setSounding(false);
+      for (const ev of ["play", "pause", "ended"]) {
+        v.addEventListener(ev, () => { if (playing === t) setSounding(!v.paused && !v.ended); });
+      }
       v.addEventListener("timeupdate", () => { if (follow && playing === t) track(v.currentTime); });
       media.appendChild(v);
     }
@@ -151,7 +177,47 @@ function init() {
     render();
   }
 
-  function play(t, start) {
+  // PiP, YouTube only. The page can't start Picture-in-Picture inside YouTube's iframe, so:
+  // - iPhone: load the embed with playsinline=0, so iOS plays it in its own fullscreen player, which
+  //   has a PiP button. The page can't see whether the video is floating: `pip` tracks the mode.
+  // - Desktop Chrome and Edge: load the embed in a floating window of our own (Document PiP, which
+  //   needs https or localhost). Here `pip` tracks the window.
+  let pip = false;
+  let floating = null;    // { win, doc }: the floating window, and the document in it that holds the embed
+  const ytFrame = () => (floating ? floating.doc : media).querySelector("iframe");
+
+  async function openFloat() {
+    const win = await window.documentPictureInPicture.requestWindow({ width: 480, height: 270 });
+    // The window itself is about:blank, so YouTube would get no referrer and refuse to play (Error 153).
+    // document.open() called from this page gives the inner document this page's URL.
+    const host = win.document.createElement("iframe");
+    host.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    host.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+    win.document.body.style.cssText = "margin:0;background:#000";
+    win.document.body.appendChild(host);
+    const doc = host.contentDocument;
+    doc.open();
+    doc.write("<!doctype html><style>body{margin:0;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style><body></body>");
+    doc.close();
+    floating = { win, doc };
+    // Closed from the button or the window's own controls: bring the video back at the same spot.
+    win.addEventListener("pagehide", () => {
+      if (!floating || floating.win !== win) return;
+      const resume = sounding;
+      floating = null;
+      setPip(false);
+      if (playing && playing.kind === "yt") play(playing, Math.floor(nowAt), true, !resume);
+    });
+  }
+  // A video file takes over: drop the floating window without reloading its video.
+  function closeFloat() {
+    if (!floating) return;
+    const { win } = floating;
+    floating = null;
+    setPip(false);
+    win.close();
+  }
+  function play(t, start, reload, paused) {
     if (t.kind === "file") return playFile(t, start);
     if (!canEmbed) {
       window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
@@ -159,8 +225,8 @@ function init() {
     }
     // Same video already loaded (and its player ready): seek inside it. Reloading the iframe would make
     // YouTube treat every jump as a fresh view (and serve another pre-roll ad).
-    const cur = media.querySelector("iframe");
-    if (playing === t && cur && cur.contentWindow && cur.dataset.ready) {
+    const cur = ytFrame();
+    if (!reload && playing === t && cur && cur.contentWindow && cur.dataset.ready) {
       const cmd = (func, args) => cur.contentWindow.postMessage(
         JSON.stringify({ event: "command", func, args: args || [] }), "*");
       if (start != null) cmd("seekTo", [start, true]);
@@ -170,10 +236,14 @@ function init() {
       return;
     }
     playing = t;
+    nowAt = start || 0;
+    setSounding(false);
+    const inline = pip && !floating ? "&playsinline=0" : "";
     const s = start ? `&start=${start}` : "";
     const api = `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1${s}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    const f = media.querySelector("iframe");
+    if (floating) media.innerHTML = `<div class="vs-floating">${floatLabel()}</div>`;
+    (floating ? floating.doc.body : media).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=${paused ? 0 : 1}${s}${inline}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    const f = ytFrame();
     f.addEventListener("load", () => listen(f));
     lastTarget = null;
     render();
@@ -193,6 +263,7 @@ function init() {
       s.textContent = shown.speaker;
       titleEl.appendChild(s);
     }
+    pipBtn.hidden = !canPip || shown.kind !== "yt";   // video files have the browser's own PiP control
     box.querySelector(".vs-label").textContent = playing ? "Now playing" : "Now reading";
     chapterEl.innerHTML = "";
     const shownChapter = chapter && chapter.talk === shown ? chapter : null;   // not under another talk's title
@@ -212,10 +283,30 @@ function init() {
   }
 
   switchBtn.addEventListener("click", () => current && play(current));
+  const pipBtn = box.querySelector(".vs-pip");
+  const iPhone = /iPhone|iPod/.test(navigator.userAgent);
+  const canFloat = canEmbed && !iPhone && "documentPictureInPicture" in window;   // only defined on https and localhost
+  const canPip = canFloat || (canEmbed && iPhone);
+  if (canFloat) pipBtn.title = "Play in a floating window that stays on top of other windows";
+  function setPip(on) {
+    pip = on;
+    pipBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    pipBtn.classList.toggle("vs-on", on);
+  }
+  pipBtn.addEventListener("click", async () => {
+    const t = playing || current;
+    if (!t) return;
+    if (floating) { floating.win.close(); return; }   // its pagehide handler brings the video back
+    if (canFloat) {
+      try { await openFloat(); } catch (e) { return; }   // the browser refused: stay in the page
+    }
+    setPip(!pip);
+    if (pip && marks.some((m) => m.id === t.id)) setFollow(true);   // the notes keep up while the video floats over them
+    play(t, playing ? Math.floor(nowAt) : 0, true);
+  });
   box.querySelector(".vs-hide").addEventListener("click", () => {
     closed = true; store("vs-closed", "1");
-    if (playing) showThumb(current);   // stop playback when hiding
-    render(); layout();
+    render(); layout();   // a loaded video keeps playing in the background
   });
   showBtn.addEventListener("click", () => { closed = false; store("vs-closed", "0"); layout(); });
 
@@ -256,14 +347,20 @@ function init() {
     // Only phone-sized windows fall back to a floating mini-player in the bottom-left corner.
     box.classList.toggle("vs-float", !docked);
     showBtn.classList.toggle("vs-float", !docked);
-    box.hidden = closed;
+    // Hiding the player while a video is loaded only makes it invisible: display:none or
+    // removing the iframe could stop playback.
+    const background = closed && !!playing;
+    box.classList.toggle("vs-background", background);
+    box.inert = background;
+    box.hidden = closed && !background;
+    labelShowBtn();
     showBtn.hidden = !closed;
     showBtn.style.top = docked ? top : "";
-    if (!docked && !box.hidden) {
+    if (!docked && !closed) {
       box.style.width = Math.round(Math.min(300, window.innerWidth - 32)) + "px";
       box.style.top = "";
       box.style.left = "";
-    } else if (!box.hidden) {
+    } else if (!closed) {
       const most = Math.max(fit, Math.min(MAX_W, room));
       const width = Math.round(Math.min(most, Math.max(MIN_W, wanted || Math.max(fit, MIN_W))));
       box.style.width = width + "px";
@@ -375,25 +472,38 @@ function init() {
     const hello = () => f.contentWindow && f.contentWindow.postMessage(
       JSON.stringify({ event: "listening", id: "vs", channel: "widget" }), "*");
     hello();
-    setTimeout(hello, 1000);   // the player may not be ready on first load
+    // The player may not be ready on first load: ask again until it answers.
+    let tries = 0;
+    const timer = setInterval(() => {
+      if (f.dataset.ready || !f.isConnected || ++tries > 30) clearInterval(timer);
+      else hello();
+    }, 1000);
   }
   window.addEventListener("message", (e) => {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-    const f = media.querySelector("iframe");
+    const f = ytFrame();
     if (!f || e.source !== f.contentWindow || !playing) return;
     let d;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }
     f.dataset.ready = "1";   // the player is talking, so it will take seekTo commands
+    const state = d && d.info && d.info.playerState;
+    if (typeof state === "number") setSounding(state === 1 || state === 3);   // playing or buffering
     const time = d && d.info && d.info.currentTime;
+    if (typeof time === "number") nowAt = time;
     if (follow && typeof time === "number") track(time);
   });
 
+  // Scrolling doesn't stick while the page is in the background (another app, locked screen),
+  // so on return catch up with the chapter that's playing now.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) lastTarget = null; });
+
   function track(time) {
+    if (document.hidden) return;
     let m = null;
     for (const x of marks) if (x.id === playing.id && x.t <= time + 0.5 && (!m || x.t >= m.t)) m = x;
     if (!m || m.sec === lastTarget) return;
     if (Date.now() - userAt < 4000) return;   // don't fight the reader; retry on the next tick
-    if (lastTarget) lastTarget.classList.remove("vs-active");
+    main.querySelectorAll(".vs-active").forEach((x) => x.classList.remove("vs-active"));
     lastTarget = m.sec;
     m.sec.classList.add("vs-active");
     const nav = document.querySelector("#quarto-header");
@@ -402,7 +512,8 @@ function init() {
     update();
   }
 
-  // Timestamp links for a video on the page play in the sidebar when it's visible.
+  // Timestamp links for a video on the page play in the sidebar when it's visible
+  // or already playing in the background.
   main.addEventListener("click", (e) => {
     if (box.hidden || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const a = e.target.closest("a[href]");
