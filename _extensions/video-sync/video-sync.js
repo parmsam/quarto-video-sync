@@ -36,6 +36,7 @@ function init() {
             title="Open in the iPhone's fullscreen player, which has the Picture-in-Picture button">⧉ PiP</button>
     <button type="button" class="vs-btn vs-hide" title="Hide player">×</button>
   </div>
+  <div class="vs-pip-hint" id="vs-pip-hint" role="note" hidden>With the video playing, right-click the <strong>speaker icon</strong> in Safari's address bar or tab, then choose <strong>Enter Picture in Picture</strong>.</div>
   <div class="vs-title"></div>
   <div class="vs-chapter" hidden></div>
   <div class="vs-media ratio ratio-16x9"></div>
@@ -182,6 +183,8 @@ function init() {
   //   has a PiP button. The page can't see whether the video is floating: `pip` tracks the mode.
   // - Desktop Chrome and Edge: load the embed in a floating window of our own (Document PiP, which
   //   needs https or localhost). Here `pip` tracks the window.
+  // - Safari on a Mac: neither works, but Safari's own speaker icon can float the video. The button
+  //   shows and hides a note saying so.
   let pip = false;
   let floating = null;    // { win, doc }: the floating window, and the document in it that holds the embed
   const ytFrame = () => (floating ? floating.doc : media).querySelector("iframe");
@@ -264,6 +267,7 @@ function init() {
       titleEl.appendChild(s);
     }
     pipBtn.hidden = !canPip || shown.kind !== "yt";   // video files have the browser's own PiP control
+    if (pipBtn.hidden) showPipHint(false);
     box.querySelector(".vs-label").textContent = playing ? "Now playing" : "Now reading";
     chapterEl.innerHTML = "";
     const shownChapter = chapter && chapter.talk === shown ? chapter : null;   // not under another talk's title
@@ -286,7 +290,22 @@ function init() {
   const pipBtn = box.querySelector(".vs-pip");
   const iPhone = /iPhone|iPod/.test(navigator.userAgent);
   const canFloat = canEmbed && !iPhone && "documentPictureInPicture" in window;   // only defined on https and localhost
-  const canPip = canFloat || (canEmbed && iPhone);
+  // iPads also call themselves Macintosh, but have a touch screen.
+  const macSafari = /Macintosh/.test(navigator.userAgent) && /^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints;
+  const hintOnly = canEmbed && macSafari && !canFloat;
+  const canPip = canFloat || hintOnly || (canEmbed && iPhone);
+  const pipHint = box.querySelector(".vs-pip-hint");
+  function showPipHint(on) {
+    if (!hintOnly) return;
+    pipHint.hidden = !on;
+    pipBtn.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  if (hintOnly) {
+    pipBtn.title = "How to float the video in Safari";
+    pipBtn.removeAttribute("aria-pressed");
+    pipBtn.setAttribute("aria-controls", "vs-pip-hint");
+    showPipHint(false);
+  }
   if (canFloat) pipBtn.title = "Play in a floating window that stays on top of other windows";
   function setPip(on) {
     pip = on;
@@ -294,6 +313,7 @@ function init() {
     pipBtn.classList.toggle("vs-on", on);
   }
   pipBtn.addEventListener("click", async () => {
+    if (hintOnly) { showPipHint(pipHint.hidden); return; }
     const t = playing || current;
     if (!t) return;
     if (floating) { floating.win.close(); return; }   // its pagehide handler brings the video back

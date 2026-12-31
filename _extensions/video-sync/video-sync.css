@@ -105,6 +105,13 @@
   opacity: 1;
   background: rgba(127, 140, 160, 0.15);
 }
+#video-sync .vs-pip-hint {
+  margin: 0.4rem 0 0.6rem;
+  padding: 0.4rem 0.6rem;
+  border-left: 3px solid var(--bs-primary);
+  background: rgba(127, 140, 160, 0.15);
+  font-size: 0.78rem;
+}
 #video-sync .vs-resize {
   position: absolute;
   top: 0;
