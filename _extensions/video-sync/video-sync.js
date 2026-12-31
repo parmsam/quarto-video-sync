@@ -140,6 +140,7 @@ function init() {
 
   // A video file plays in a native <video>: seek it in place, or load it fresh.
   function playFile(t, start) {
+    closeFloat();
     let v = media.querySelector("video.vs-file");
     if (playing !== t || !v) {
       playing = t;
@@ -168,11 +169,47 @@ function init() {
     render();
   }
 
-  // PiP mode, iPhone and YouTube only: load the embed with playsinline=0, so iOS plays it in its own
-  // fullscreen player. The page can't start Picture-in-Picture inside YouTube's iframe; that player can.
-  // It also can't see whether the video is floating, so this tracks the mode, not the window.
+  // PiP, YouTube only. The page can't start Picture-in-Picture inside YouTube's iframe, so:
+  // - iPhone: load the embed with playsinline=0, so iOS plays it in its own fullscreen player, which
+  //   has a PiP button. The page can't see whether the video is floating: `pip` tracks the mode.
+  // - Desktop Chrome and Edge: load the embed in a floating window of our own (Document PiP, which
+  //   needs https or localhost). Here `pip` tracks the window.
   let pip = false;
-  function play(t, start, reload) {
+  let floating = null;    // { win, doc }: the floating window, and the document in it that holds the embed
+  const ytFrame = () => (floating ? floating.doc : media).querySelector("iframe");
+
+  async function openFloat() {
+    const win = await window.documentPictureInPicture.requestWindow({ width: 480, height: 270 });
+    // The window itself is about:blank, so YouTube would get no referrer and refuse to play (Error 153).
+    // document.open() called from this page gives the inner document this page's URL.
+    const host = win.document.createElement("iframe");
+    host.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture";
+    host.style.cssText = "position:fixed;inset:0;width:100%;height:100%;border:0";
+    win.document.body.style.cssText = "margin:0;background:#000";
+    win.document.body.appendChild(host);
+    const doc = host.contentDocument;
+    doc.open();
+    doc.write("<!doctype html><style>body{margin:0;background:#000}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style><body></body>");
+    doc.close();
+    floating = { win, doc };
+    // Closed from the button or the window's own controls: bring the video back at the same spot.
+    win.addEventListener("pagehide", () => {
+      if (!floating || floating.win !== win) return;
+      const resume = sounding;
+      floating = null;
+      setPip(false);
+      if (playing && playing.kind === "yt") play(playing, Math.floor(nowAt), true, !resume);
+    });
+  }
+  // A video file takes over: drop the floating window without reloading its video.
+  function closeFloat() {
+    if (!floating) return;
+    const { win } = floating;
+    floating = null;
+    setPip(false);
+    win.close();
+  }
+  function play(t, start, reload, paused) {
     if (t.kind === "file") return playFile(t, start);
     if (!canEmbed) {
       window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
@@ -180,7 +217,7 @@ function init() {
     }
     // Same video already loaded (and its player ready): seek inside it. Reloading the iframe would make
     // YouTube treat every jump as a fresh view (and serve another pre-roll ad).
-    const cur = media.querySelector("iframe");
+    const cur = ytFrame();
     if (!reload && playing === t && cur && cur.contentWindow && cur.dataset.ready) {
       const cmd = (func, args) => cur.contentWindow.postMessage(
         JSON.stringify({ event: "command", func, args: args || [] }), "*");
@@ -193,11 +230,12 @@ function init() {
     playing = t;
     nowAt = start || 0;
     setSounding(false);
-    const inline = pip ? "&playsinline=0" : "";
+    const inline = pip && !floating ? "&playsinline=0" : "";
     const s = start ? `&start=${start}` : "";
     const api = `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=1${s}${inline}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-    const f = media.querySelector("iframe");
+    if (floating) media.innerHTML = '<div class="vs-floating">Playing in the floating window</div>';
+    (floating ? floating.doc.body : media).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=${paused ? 0 : 1}${s}${inline}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    const f = ytFrame();
     f.addEventListener("load", () => listen(f));
     lastTarget = null;
     render();
@@ -238,13 +276,23 @@ function init() {
 
   switchBtn.addEventListener("click", () => current && play(current));
   const pipBtn = box.querySelector(".vs-pip");
-  const canPip = canEmbed && /iPhone|iPod/.test(navigator.userAgent);
-  pipBtn.addEventListener("click", () => {
+  const iPhone = /iPhone|iPod/.test(navigator.userAgent);
+  const canFloat = canEmbed && !iPhone && "documentPictureInPicture" in window;   // only defined on https and localhost
+  const canPip = canFloat || (canEmbed && iPhone);
+  if (canFloat) pipBtn.title = "Play in a floating window that stays on top of other windows";
+  function setPip(on) {
+    pip = on;
+    pipBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    pipBtn.classList.toggle("vs-on", on);
+  }
+  pipBtn.addEventListener("click", async () => {
     const t = playing || current;
     if (!t) return;
-    pip = !pip;
-    pipBtn.setAttribute("aria-pressed", pip ? "true" : "false");
-    pipBtn.classList.toggle("vs-on", pip);
+    if (floating) { floating.win.close(); return; }   // its pagehide handler brings the video back
+    if (canFloat) {
+      try { await openFloat(); } catch (e) { return; }   // the browser refused: stay in the page
+    }
+    setPip(!pip);
     if (pip && marks.some((m) => m.id === t.id)) setFollow(true);   // the notes keep up while the video floats over them
     play(t, playing ? Math.floor(nowAt) : 0, true);
   });
@@ -425,7 +473,7 @@ function init() {
   }
   window.addEventListener("message", (e) => {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
-    const f = media.querySelector("iframe");
+    const f = ytFrame();
     if (!f || e.source !== f.contentWindow || !playing) return;
     let d;
     try { d = typeof e.data === "string" ? JSON.parse(e.data) : e.data; } catch (err) { return; }

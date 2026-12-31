@@ -189,6 +189,14 @@ section.vs-active > h2, section.vs-active > h3 {
   bottom: 16px;
 }
 
+#video-sync .vs-floating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
 /* Hidden while a video is loaded: invisible but still rendered, so playback carries on. */
 #video-sync.vs-background {
   top: auto !important;
