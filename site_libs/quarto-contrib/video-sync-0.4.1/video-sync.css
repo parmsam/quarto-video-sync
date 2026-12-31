@@ -99,6 +99,7 @@
   padding: 0.2rem 0.4rem;
   font-size: 0.8rem;
   opacity: 0.75;
+  white-space: nowrap;
 }
 #video-sync .vs-btn:hover {
   opacity: 1;
@@ -154,7 +155,7 @@
   text-decoration: none;
 }
 
-#video-sync .vs-follow.vs-on {
+#video-sync .vs-btn.vs-on {
   opacity: 1;
   background: var(--bs-primary);
   border-color: var(--bs-primary);
@@ -187,6 +188,35 @@ section.vs-active > h2, section.vs-active > h3 {
 #video-sync-show.vs-float {
   top: auto;
   bottom: 16px;
+}
+
+#video-sync .vs-floating {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+/* Hidden while a video is loaded: invisible but still rendered, so playback carries on. */
+#video-sync.vs-background {
+  top: auto !important;
+  bottom: 16px !important;
+  left: 16px !important;
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Content wider than a phone's screen widens the page and pushes the floating player out of view. */
+.video-sync-page main.content a.uri {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 767.98px) {
+  .video-sync-page main.content table.table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 
 /* {{< timestamp >}} badges */
