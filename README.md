@@ -11,6 +11,8 @@ Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ 
 - **Sticky player:** the page's embed moves into the left margin. It shows the page title, subtitle and the section you're reading.
 - **Timestamp badges:** clicking a `youtu.be/<id>?t=N` or `<file>#t=N` link plays from that moment in the sidebar, without leaving the page.
 - **⇣ Follow:** while the video plays, the page scrolls to the section whose badge matches the playback time. It waits a few seconds after you scroll by hand.
+- **Background playback:** **×** hides the player without stopping the video. The show button reads **♪ Playing** while it runs, and badges still work.
+- **⧉ PiP (iPhone, YouTube):** opens the video in the iPhone's fullscreen player, where you tap the Picture-in-Picture icon to float it over the notes while Follow keeps them in step. Tap the button again for the normal player.
 - **Resizable:** drag the player's right edge (or focus it and use the arrow keys). If the player is wider than the margin, the text moves right. Double-click resets the width. Phone-sized windows get a floating corner player instead.
 - **Several videos per page:** if each `##` (or `#`) section has its own embed, the player follows the talk in view. While one talk plays, a **▶ Switch to:** button offers the talk you've scrolled to. Each `{{< timestamp >}}` plays its own section's video. Write headings as `Title - Speaker` to show the speaker. See [multi.qmd](multi.qmd).
 - **Video files:** an `.mp4`, `.webm`, `.ogv`, `.mov` or `.m4v` plays in the browser's own player, with the same badges, Follow mode and switching. Files also work on pages opened from disk. See [files.qmd](files.qmd).
@@ -130,6 +132,8 @@ Set `video-sync: false` to turn the extension off for one page.
 
 - **Preview YouTube pages over http(s).** YouTube refuses embeds from pages opened as `file://` (Error 153). On those pages, the play buttons open YouTube in a new tab instead. Use `quarto preview` or any web server. Video files don't have this limit.
 - **Follow mode** reads the playback time through the YouTube embed's `postMessage` API (`enablejsapi=1`, which the sidebar player turns on itself), or straight from the `<video>` for a file.
+- **⧉ PiP** is filled while PiP mode is on. The page can't see whether the video is actually floating, so the button stays filled if you close the floating window yourself. Video files don't need it: use the PiP control in the browser's own player.
+- **On phones**, long bare links wrap and wide tables scroll sideways on pages with a player, so they can't push the floating player off screen.
 - The styling uses Bootstrap variables (`--bs-primary`, `--bs-body-bg`), so it follows the site's theme and its dark mode.
 
 ## Example
