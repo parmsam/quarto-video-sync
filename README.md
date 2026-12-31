@@ -132,7 +132,7 @@ Set `video-sync: false` to turn the extension off for one page.
 
 - **Preview YouTube pages over http(s).** YouTube refuses embeds from pages opened as `file://` (Error 153). On those pages, the play buttons open YouTube in a new tab instead. Use `quarto preview` or any web server. Video files don't have this limit.
 - **Follow mode** reads the playback time through the YouTube embed's `postMessage` API (`enablejsapi=1`, which the sidebar player turns on itself), or straight from the `<video>` for a file.
-- **⧉ PiP on desktop** needs Chrome or Edge, and a page on `https` or `localhost`. Elsewhere the button is hidden: use the browser's own Picture-in-Picture instead.
+- **⧉ PiP on desktop** needs Chrome or Edge, and a page on `https` or `localhost`. The browser may block autoplay in the new window: press play there once, and badges work from then on. Elsewhere the button is hidden: use the browser's own Picture-in-Picture instead.
 - **⧉ PiP on an iPhone** is filled while PiP mode is on. The page can't see whether the video is actually floating, so the button stays filled if you close the floating window yourself.
 - Video files don't need the PiP button: use the PiP control in the browser's own player.
 - **On phones**, long bare links wrap and wide tables scroll sideways on pages with a player, so they can't push the floating player off screen.

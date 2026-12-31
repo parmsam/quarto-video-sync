@@ -108,7 +108,15 @@ function init() {
     showBtn.textContent = on ? "♪ Playing" : "▶ Player";
     showBtn.title = on ? "Playing in the background: show player" : "Show player";
   }
-  const setSounding = (on) => { sounding = on; labelShowBtn(); };
+  // Chrome doesn't count a click in the page as one in a new floating window, so it can block
+  // autoplay there until the reader presses play in it once.
+  const floatLabel = () => (sounding ? "Playing in the floating window" : "Press ▶ in the floating window");
+  const setSounding = (on) => {
+    sounding = on;
+    labelShowBtn();
+    const el = media.querySelector(".vs-floating");
+    if (el) el.textContent = floatLabel();
+  };
 
   function showThumb(t) {
     playing = null;
@@ -233,7 +241,7 @@ function init() {
     const inline = pip && !floating ? "&playsinline=0" : "";
     const s = start ? `&start=${start}` : "";
     const api = `&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
-    if (floating) media.innerHTML = '<div class="vs-floating">Playing in the floating window</div>';
+    if (floating) media.innerHTML = `<div class="vs-floating">${floatLabel()}</div>`;
     (floating ? floating.doc.body : media).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${t.id}?autoplay=${paused ? 0 : 1}${s}${inline}${api}" title="YouTube recording" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     const f = ytFrame();
     f.addEventListener("load", () => listen(f));
