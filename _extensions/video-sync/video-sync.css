@@ -73,6 +73,21 @@
 #video-sync .vs-thumb:hover .vs-play {
   background: #dc2626;
 }
+/* Where a click on the thumbnail picks up. */
+#video-sync .vs-resume {
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  font-size: 0.78rem;
+}
+#video-sync .vs-restart {
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+}
 #video-sync .vs-switch {
   margin-top: 0.6rem;
   width: 100%;

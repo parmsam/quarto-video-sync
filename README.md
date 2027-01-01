@@ -17,10 +17,11 @@ Live demo and docs: <https://parmsam.github.io/quarto-video-sync/>. Click a ▶ 
 - **⇣ Follow:** while the video plays, the page scrolls to the section whose badge matches the playback time. It waits a few seconds after you scroll by hand.
 - **Background playback:** **×** hides the player without stopping the video. The show button reads **♪ Playing** while it runs, and badges still work.
 - **⧉ PiP (YouTube):** floats the video while Follow keeps the notes in step. Press it again to bring the video back. In desktop Chrome and Edge it opens a floating window. On an iPhone it opens the fullscreen player, where you tap the Picture-in-Picture icon. In Safari on a Mac it shows how to float the video from Safari's speaker icon.
+- **Resume:** come back after a refresh or another day and the thumbnail says **Resume 12:34**. Press it to pick up there, or **↺ Start over**. Badges still play from their own time.
 - **Resizable:** drag the player's right edge (or focus it and use the arrow keys). If the player is wider than the margin, the text moves right. Double-click resets the width. Phone-sized windows get a floating corner player instead.
 - **Several videos per page:** if each `##` (or `#`) section has its own embed, the player follows the talk in view. While one talk plays, a **▶ Switch to:** button offers the talk you've scrolled to. Each `{{< timestamp >}}` plays its own section's video. Write headings as `Title - Speaker` to show the speaker. See [multi.qmd](multi.qmd).
 - **Video files:** an `.mp4`, `.webm`, `.ogv`, `.mov` or `.m4v` plays in the browser's own player, with the same badges, Follow mode and switching. Files also work on pages opened from disk. See [files.qmd](files.qmd).
-- The width, Follow state, and whether the player is hidden are saved in `localStorage`.
+- The width, Follow state, whether the player is hidden, and your place in each video are saved in `localStorage`, so they stay in that browser.
 
 ## Installing
 
