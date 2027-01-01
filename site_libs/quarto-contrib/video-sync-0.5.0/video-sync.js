@@ -36,9 +36,11 @@ function init() {
             title="Open in the iPhone's fullscreen player, which has the Picture-in-Picture button">⧉ PiP</button>
     <button type="button" class="vs-btn vs-hide" title="Hide player">×</button>
   </div>
+  <div class="vs-pip-hint" id="vs-pip-hint" role="note" hidden>With the video playing, right-click the <strong>speaker icon</strong> in Safari's address bar or tab, then choose <strong>Enter Picture in Picture</strong>.</div>
   <div class="vs-title"></div>
   <div class="vs-chapter" hidden></div>
   <div class="vs-media ratio ratio-16x9"></div>
+  <button type="button" class="vs-restart btn btn-sm btn-outline-secondary" hidden>↺ Start over</button>
   <button type="button" class="vs-switch btn btn-sm btn-outline-secondary" hidden></button>
   <div class="vs-resize" role="separator" aria-orientation="vertical" aria-label="Resize player" tabindex="0"
        title="Drag to resize · double-click to reset"></div>
@@ -88,6 +90,7 @@ function init() {
   const titleEl = box.querySelector(".vs-title");
   const media = box.querySelector(".vs-media");
   const switchBtn = box.querySelector(".vs-switch");
+  const restartBtn = box.querySelector(".vs-restart");
   const handle = box.querySelector(".vs-resize");
   const showBtn = document.getElementById("video-sync-show");
   const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) {} return v; };
@@ -101,6 +104,24 @@ function init() {
   let playing = null;     // talk loaded in the sidebar player
   let nowAt = 0;          // last playback time the YouTube embed reported, in seconds
   let sounding = false;   // the loaded video is actually running, not paused or ended
+
+  // Resume: remember where each video was left (per browser), so a refresh or a later visit picks up
+  // there. The first seconds aren't worth resuming, and a video watched to the end starts afresh.
+  const posKey = (t) => "vs-pos:" + t.id;
+  const savedAt = (t) => Math.floor(parseFloat(store(posKey(t))) || 0);
+  const forget = (t) => { try { localStorage.removeItem(posKey(t)); } catch (e) {} };
+  let length = 0;         // length of the loaded video, in seconds, once known
+  let keptAt = -1;        // position last saved
+  function remember(now) {
+    if (!playing || nowAt < 10 || (!now && Math.abs(nowAt - keptAt) < 5)) return;
+    keptAt = nowAt;
+    if (length && nowAt > length - 10) forget(playing);
+    else store(posKey(playing), String(Math.floor(nowAt)));
+  }
+  const clock = (n) => {
+    const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), s = String(n % 60).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+  };
 
   // Hidden with a video loaded: say so on the button, so it's clear where the sound comes from.
   function labelShowBtn() {
@@ -124,8 +145,9 @@ function init() {
     const b = document.createElement("button");
     b.type = "button";
     b.className = "vs-thumb";
-    b.setAttribute("aria-label", "Play recording: " + t.title);
-    b.innerHTML = '<span class="vs-play">▶</span>';
+    const at = savedAt(t);
+    b.setAttribute("aria-label", (at ? `Resume recording at ${clock(at)}: ` : "Play recording: ") + t.title);
+    b.innerHTML = '<span class="vs-play">▶</span>' + (at ? `<span class="vs-resume">Resume ${clock(at)}</span>` : "");
     if (t.kind === "yt") b.style.backgroundImage = `url(https://i.ytimg.com/vi/${t.id}/mqdefault.jpg)`;
     else if (t.poster) b.style.backgroundImage = `url("${t.poster}")`;
     else {
@@ -152,6 +174,9 @@ function init() {
     let v = media.querySelector("video.vs-file");
     if (playing !== t || !v) {
       playing = t;
+      nowAt = start || 0;
+      length = 0;
+      keptAt = -1;
       media.innerHTML = "";
       v = document.createElement("video");
       v.className = "vs-file";
@@ -161,9 +186,15 @@ function init() {
       v.src = t.id;
       setSounding(false);
       for (const ev of ["play", "pause", "ended"]) {
-        v.addEventListener(ev, () => { if (playing === t) setSounding(!v.paused && !v.ended); });
+        v.addEventListener(ev, () => { if (playing === t) { setSounding(!v.paused && !v.ended); remember(true); } });
       }
-      v.addEventListener("timeupdate", () => { if (follow && playing === t) track(v.currentTime); });
+      v.addEventListener("timeupdate", () => {
+        if (playing !== t) return;
+        nowAt = v.currentTime;
+        length = v.duration || 0;
+        remember();
+        if (follow) track(nowAt);
+      });
       media.appendChild(v);
     }
     for (const x of talks) if (x.kind === "file" && !x.el.paused) x.el.pause();   // one sound at a time
@@ -182,6 +213,8 @@ function init() {
   //   has a PiP button. The page can't see whether the video is floating: `pip` tracks the mode.
   // - Desktop Chrome and Edge: load the embed in a floating window of our own (Document PiP, which
   //   needs https or localhost). Here `pip` tracks the window.
+  // - Safari on a Mac: neither works, but Safari's own speaker icon can float the video. The button
+  //   shows and hides a note saying so.
   let pip = false;
   let floating = null;    // { win, doc }: the floating window, and the document in it that holds the embed
   const ytFrame = () => (floating ? floating.doc : media).querySelector("iframe");
@@ -217,7 +250,12 @@ function init() {
     setPip(false);
     win.close();
   }
+  // No start given: a newly loaded video resumes where it was left, a loaded one just carries on.
   function play(t, start, reload, paused) {
+    if (playing !== t) {
+      remember(true);   // keep the place in the video being replaced
+      if (start == null) start = savedAt(t) || undefined;
+    }
     if (t.kind === "file") return playFile(t, start);
     if (!canEmbed) {
       window.open(`https://www.youtube.com/watch?v=${t.id}${start ? "&t=" + start + "s" : ""}`, "_blank", "noopener");
@@ -237,6 +275,8 @@ function init() {
     }
     playing = t;
     nowAt = start || 0;
+    length = 0;
+    keptAt = -1;
     setSounding(false);
     const inline = pip && !floating ? "&playsinline=0" : "";
     const s = start ? `&start=${start}` : "";
@@ -264,6 +304,7 @@ function init() {
       titleEl.appendChild(s);
     }
     pipBtn.hidden = !canPip || shown.kind !== "yt";   // video files have the browser's own PiP control
+    if (pipBtn.hidden) showPipHint(false);
     box.querySelector(".vs-label").textContent = playing ? "Now playing" : "Now reading";
     chapterEl.innerHTML = "";
     const shownChapter = chapter && chapter.talk === shown ? chapter : null;   // not under another talk's title
@@ -274,6 +315,7 @@ function init() {
       c.textContent = "§ " + shownChapter.text;
       chapterEl.appendChild(c);
     }
+    restartBtn.hidden = !!playing || !savedAt(shown);
     if (playing && playing !== t) {
       switchBtn.textContent = "▶ Switch to: " + t.title;
       switchBtn.hidden = false;
@@ -283,10 +325,26 @@ function init() {
   }
 
   switchBtn.addEventListener("click", () => current && play(current));
+  restartBtn.addEventListener("click", () => { if (current) { forget(current); play(current, 0); } });
   const pipBtn = box.querySelector(".vs-pip");
   const iPhone = /iPhone|iPod/.test(navigator.userAgent);
   const canFloat = canEmbed && !iPhone && "documentPictureInPicture" in window;   // only defined on https and localhost
-  const canPip = canFloat || (canEmbed && iPhone);
+  // iPads also call themselves Macintosh, but have a touch screen.
+  const macSafari = /Macintosh/.test(navigator.userAgent) && /^Apple/.test(navigator.vendor) && !navigator.maxTouchPoints;
+  const hintOnly = canEmbed && macSafari && !canFloat;
+  const canPip = canFloat || hintOnly || (canEmbed && iPhone);
+  const pipHint = box.querySelector(".vs-pip-hint");
+  function showPipHint(on) {
+    if (!hintOnly) return;
+    pipHint.hidden = !on;
+    pipBtn.setAttribute("aria-expanded", on ? "true" : "false");
+  }
+  if (hintOnly) {
+    pipBtn.title = "How to float the video in Safari";
+    pipBtn.removeAttribute("aria-pressed");
+    pipBtn.setAttribute("aria-controls", "vs-pip-hint");
+    showPipHint(false);
+  }
   if (canFloat) pipBtn.title = "Play in a floating window that stays on top of other windows";
   function setPip(on) {
     pip = on;
@@ -294,6 +352,7 @@ function init() {
     pipBtn.classList.toggle("vs-on", on);
   }
   pipBtn.addEventListener("click", async () => {
+    if (hintOnly) { showPipHint(pipHint.hidden); return; }
     const t = playing || current;
     if (!t) return;
     if (floating) { floating.win.close(); return; }   // its pagehide handler brings the video back
@@ -302,7 +361,7 @@ function init() {
     }
     setPip(!pip);
     if (pip && marks.some((m) => m.id === t.id)) setFollow(true);   // the notes keep up while the video floats over them
-    play(t, playing ? Math.floor(nowAt) : 0, true);
+    play(t, playing ? Math.floor(nowAt) : undefined, true);
   });
   box.querySelector(".vs-hide").addEventListener("click", () => {
     closed = true; store("vs-closed", "1");
@@ -490,8 +549,13 @@ function init() {
     if (typeof state === "number") setSounding(state === 1 || state === 3);   // playing or buffering
     const time = d && d.info && d.info.currentTime;
     if (typeof time === "number") nowAt = time;
+    if (d && d.info && d.info.duration) length = d.info.duration;
+    if (typeof state === "number") remember(true);
+    else if (sounding) remember();
     if (follow && typeof time === "number") track(time);
   });
+
+  window.addEventListener("pagehide", () => remember(true));
 
   // Scrolling doesn't stick while the page is in the background (another app, locked screen),
   // so on return catch up with the chapter that's playing now.

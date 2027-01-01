@@ -86,7 +86,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="site_libs/bootstrap/bootstrap-dark-82f47cdcacc8f6c2a2f5e25a24a9b924.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/quarto-contrib/video-sync-0.4.1/video-sync.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/video-sync-0.5.0/video-sync.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -578,8 +578,9 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 <li><strong>Serve YouTube pages over http(s).</strong> YouTube refuses embeds on pages opened as <code>file://</code> (Error 153). On those pages, play opens YouTube in a new tab instead. Use <code>quarto preview</code> or any web server. Video files don’t have this limit.</li>
 <li><strong>Follow mode</strong> reads the playback time through YouTube’s <code>postMessage</code> API (the sidebar player turns on <code>enablejsapi=1</code> itself), or straight from the <code>&lt;video&gt;</code> for a file.</li>
 <li><strong>×</strong> hides the player but keeps the video playing. The show button reads <strong>♪ Playing</strong> while it runs.</li>
-<li><strong>⧉ PiP</strong> floats a YouTube video and turns on Follow. Press it again to bring the video back. In desktop Chrome and Edge (on <code>https</code> or <code>localhost</code>) it opens a floating window, where you may need to press play once. On an iPhone it opens the fullscreen player, where you tap the Picture-in-Picture icon; there the button shows the mode, not whether the video is floating, which the page can’t see. In other browsers, use the browser’s own Picture-in-Picture.</li>
-<li>The player’s width, Follow state, and whether it’s hidden are saved in <code>localStorage</code>. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.</li>
+<li><strong>⧉ PiP</strong> floats a YouTube video and turns on Follow. Press it again to bring the video back. In desktop Chrome and Edge (on <code>https</code> or <code>localhost</code>) it opens a floating window, where you may need to press play once. On an iPhone it opens the fullscreen player, where you tap the Picture-in-Picture icon; there the button shows the mode, not whether the video is floating, which the page can’t see. In Safari on a Mac it shows a note: right-click the speaker icon in the address bar or tab, then choose <strong>Enter Picture in Picture</strong>. In other browsers, use the browser’s own Picture-in-Picture.</li>
+<li><strong>Resume:</strong> after a refresh or on a later visit, the thumbnail says <strong>Resume 12:34</strong>. Press it to pick up there, or <strong>↺ Start over</strong>. Badges still play from their own time.</li>
+<li>The player’s width, Follow state, whether it’s hidden, and your place in each video are saved in <code>localStorage</code>, so they stay in that browser. The styles use Bootstrap variables, so the player follows the site theme, including dark mode.</li>
 </ul>
 
 
@@ -1116,5 +1117,5 @@ Outputs a <code>▶ m:ss</code> badge linking to <code>https://youtu.be/&lt;id&g
 
 
 
-<script src="site_libs/quarto-contrib/video-sync-0.4.1/video-sync.js"></script>
+<script src="site_libs/quarto-contrib/video-sync-0.5.0/video-sync.js"></script>
 </body></html>
